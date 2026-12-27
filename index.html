@@ -1,0 +1,1687 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ôn tập & Luyện thi Cú pháp HTML — Tin học 12</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .code-inline {
+      background-color: #eef2ff;
+      color: #3730a3;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.35rem;
+      font-size: 0.875em;
+      font-weight: 500;
+      word-break: break-word;
+    }
+    .code-block {
+      background-color: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem 1.15rem;
+      border-radius: 0.75rem;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .preview-table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+    .preview-table th, .preview-table td {
+      border: 1px solid #475569;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.875rem;
+    }
+    .preview-table th {
+      background-color: #e0e7ff;
+      font-weight: 700;
+      text-align: center;
+      color: #1e1b4b;
+    }
+    .preview-table td {
+      background-color: #ffffff;
+      text-align: left;
+    }
+    .tab-btn-active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(79, 70, 229, 0.25);
+    }
+    .tab-btn-idle {
+      color: #475569;
+    }
+    .tab-btn-idle:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-mono font-bold text-sm shadow-sm">
+          &lt;/&gt;
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 leading-tight">Ôn tập Cú pháp HTML</h1>
+          <p class="text-xs text-slate-500">Đề cương Tin học 12 • Học từ gốc &amp; Làm bài Test</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl" aria-label="Điều hướng chính">
+        <button id="nav-learn" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-semibold transition tab-btn-active">
+          1. Học kiến thức
+        </button>
+        <button id="nav-test" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-semibold transition tab-btn-idle">
+          2. Làm bài Test
+        </button>
+        <button id="nav-cheat" type="button" class="px-3 sm:px-4 py-1.5 rounded-lg text-sm font-semibold transition tab-btn-idle">
+          Tra cứu nhanh
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: LEARN ==================== -->
+    <section id="view-learn" class="space-y-6">
+      <!-- Intro Banner & Reading Progress -->
+      <div class="bg-gradient-to-br from-indigo-600 to-blue-700 text-white rounded-2xl p-6 sm:p-7 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div class="max-w-2xl">
+            <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-white/15 px-2.5 py-1 rounded-full mb-2">Dành cho người mới bắt đầu từ số 0</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">Nắm trọn cú pháp HTML trong đề cương Tin 12</h2>
+            <p class="text-sm sm:text-base text-indigo-100 mt-1.5 leading-relaxed">
+              Đọc lần lượt 7 chủ đề ngắn gọn bên dưới (kèm ví dụ chạy trực tiếp và bảng chỉ ra các bẫy hay làm sai), sau đó chuyển ngay sang tab <strong>Làm bài Test</strong> để thực hành đủ 29 câu HTML trong đề cương.
+            </p>
+          </div>
+          <div class="bg-white/15 backdrop-blur rounded-xl p-4 min-w-[200px]">
+            <div class="flex items-center justify-between text-xs font-semibold text-indigo-100 mb-1.5">
+              <span>Tiến độ đọc hiểu</span>
+              <span id="learn-progress-text">0 / 7 chủ đề</span>
+            </div>
+            <div class="w-full h-2.5 bg-white/20 rounded-full overflow-hidden">
+              <div id="learn-progress-bar" class="h-full bg-emerald-300 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+            <button id="btn-jump-test-top" type="button" class="mt-3 w-full py-2 px-3 bg-white text-indigo-700 hover:bg-indigo-50 font-semibold text-xs rounded-lg transition shadow-sm">
+              Vào làm bài Test ngay →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Jump Pills -->
+      <div class="flex flex-wrap gap-2">
+        <a href="#mod-1" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">1. Cấu trúc trang</a>
+        <a href="#mod-2" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">2. Văn bản &amp; Style</a>
+        <a href="#mod-3" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">3. Danh sách</a>
+        <a href="#mod-4" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">4. Bảng &amp; Gộp ô</a>
+        <a href="#mod-5" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">5. Liên kết &amp; Đường dẫn</a>
+        <a href="#mod-6" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">6. Ảnh, Audio, Video, Iframe</a>
+        <a href="#mod-7" class="text-xs font-medium px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-700 transition">7. Biểu mẫu (Form)</a>
+        <a href="#mod-traps" class="text-xs font-medium px-3 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 transition">Bẫy hay sai</a>
+      </div>
+
+      <!-- Zero-to-One Mental Model Box -->
+      <div class="bg-amber-50/80 border border-amber-200 rounded-2xl p-5">
+        <h3 class="text-sm font-bold text-amber-900 uppercase tracking-wide mb-2">Trước khi đọc: 3 quy tắc "vỡ lòng" của HTML</h3>
+        <div class="grid sm:grid-cols-3 gap-4 text-sm text-amber-950">
+          <div class="bg-white/80 rounded-xl p-3.5 border border-amber-100">
+            <p class="font-bold text-indigo-700 mb-1">1. Thẻ (Tag) là gì?</p>
+            <p class="text-xs leading-relaxed text-slate-700">Mọi thành phần trên trang web đều bọc trong dấu <code class="code-inline">&lt; &gt;</code>. Đa số là <strong>thẻ đôi</strong> có mở và đóng: <code class="code-inline">&lt;p&gt;Nội dung&lt;/p&gt;</code> (thẻ đóng có dấu <code class="code-inline">/</code>).</p>
+          </div>
+          <div class="bg-white/80 rounded-xl p-3.5 border border-amber-100">
+            <p class="font-bold text-indigo-700 mb-1">2. Thẻ đơn (Thẻ rỗng)</p>
+            <p class="text-xs leading-relaxed text-slate-700">Một vài thẻ không chứa chữ bên trong nên <strong>không có thẻ đóng</strong>. Trong đề cương gồm: <code class="code-inline">&lt;br&gt;</code>, <code class="code-inline">&lt;hr&gt;</code>, <code class="code-inline">&lt;img&gt;</code>, <code class="code-inline">&lt;input&gt;</code>, <code class="code-inline">&lt;meta&gt;</code>.</p>
+          </div>
+          <div class="bg-white/80 rounded-xl p-3.5 border border-amber-100">
+            <p class="font-bold text-indigo-700 mb-1">3. Thuộc tính (Attribute)</p>
+            <p class="text-xs leading-relaxed text-slate-700">Nằm <strong>bên trong thẻ mở</strong>, viết dạng <code class="code-inline">tên="giá_trị"</code> để bổ sung thông tin. Ví dụ: <code class="code-inline">&lt;a href="index.html"&gt;</code> thì <code class="code-inline">href</code> là tên thuộc tính.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MODULE 1 -->
+      <article id="mod-1" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Chủ đề 1</span>
+            <h3 class="text-lg font-bold text-slate-900">Cấu trúc cơ bản của một trang web HTML</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50">
+            <input type="checkbox" class="mod-check w-4 h-4 accent-emerald-600" data-mod="1">
+            <span>Đã hiểu chủ đề 1</span>
+          </label>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 items-start">
+          <div>
+            <p class="text-xs font-semibold text-slate-500 uppercase mb-1.5">Khung chuẩn của mọi tệp .html</p>
+            <pre class="code-block">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+  &lt;head&gt;
+    &lt;meta charset="utf-8"&gt;
+    &lt;title&gt;CLB Tin học NBK&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Chào mừng đến với CLB&lt;/h1&gt;
+    &lt;p&gt;Đoạn văn hiển thị trên trang.&lt;/p&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</pre>
+          </div>
+          <div class="space-y-2.5 text-sm text-slate-700">
+            <p><code class="code-inline">&lt;!DOCTYPE html&gt;</code>: Đặt ở dòng đầu tiên, báo cho trình duyệt biết đây là chuẩn <strong>HTML5</strong>.</p>
+            <p><code class="code-inline">&lt;head&gt;...&lt;/head&gt;</code>: Phần "đầu" chứa thông tin khai báo, <strong>không hiển thị</strong> trong vùng nội dung trang web. Bên trong có:</p>
+            <ul class="list-disc pl-5 space-y-1 text-xs sm:text-sm">
+              <li><code class="code-inline">&lt;meta charset="utf-8"&gt;</code>: Hỗ trợ hiển thị tiếng Việt có dấu.</li>
+              <li><code class="code-inline">&lt;title&gt;...&lt;/title&gt;</code>: Hiển thị chữ trên <strong>thanh thẻ (tab) trình duyệt</strong>, không phải tiêu đề lớn trong trang!</li>
+            </ul>
+            <p><code class="code-inline">&lt;body&gt;...&lt;/body&gt;</code>: Chứa <strong>toàn bộ nội dung hiển thị trực tiếp</strong> trên vùng làm việc của trình duyệt.</p>
+            <p><strong class="text-slate-900">Cây phân cấp (cha – con):</strong> Thẻ nằm trực tiếp trong <code class="code-inline">&lt;body&gt;</code> (như <code class="code-inline">&lt;h1&gt;</code>, <code class="code-inline">&lt;p&gt;</code> ở trên) là <strong>phần tử con trực tiếp</strong> của <code class="code-inline">&lt;body&gt;</code>.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 2 -->
+      <article id="mod-2" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Chủ đề 2</span>
+            <h3 class="text-lg font-bold text-slate-900">Văn bản, Tiêu đề, Chỉ số &amp; Thuộc tính Style</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50">
+            <input type="checkbox" class="mod-check w-4 h-4 accent-emerald-600" data-mod="2">
+            <span>Đã hiểu chủ đề 2</span>
+          </label>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-sm text-slate-700">
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1">6 cấp tiêu đề mục: <code class="code-inline">&lt;h1&gt;</code> đến <code class="code-inline">&lt;h6&gt;</code></p>
+              <p class="text-xs leading-relaxed">Cỡ chữ mặc định <strong>giảm dần</strong> từ <code class="code-inline">&lt;h1&gt;</code> (lớn nhất) → <code class="code-inline">&lt;h6&gt;</code> (nhỏ nhất). Không tồn tại <code class="code-inline">&lt;h10&gt;</code> hay <code class="code-inline">&lt;p1&gt;</code>. <strong>Lưu ý:</strong> Không dùng <code class="code-inline">&lt;h1&gt;</code> thay <code class="code-inline">&lt;p&gt;</code> chỉ để chữ to hơn (muốn tăng cỡ chữ phải dùng CSS <code class="code-inline">font-size</code>).</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1">Đoạn văn &amp; Ngắt dòng</p>
+              <ul class="list-disc pl-4 space-y-1 text-xs leading-relaxed">
+                <li><code class="code-inline">&lt;p&gt;...&lt;/p&gt;</code>: Tạo đoạn văn bản riêng, tự có khoảng cách tách giữa các đoạn.</li>
+                <li><code class="code-inline">&lt;br&gt;</code> (thẻ đơn): Xuống dòng ngay tại chỗ, không tạo đoạn mới.</li>
+                <li><code class="code-inline">&lt;hr&gt;</code> (thẻ đơn): Vẽ một đường kẻ ngang phân cách.</li>
+                <li><strong>Quy tắc khoảng trắng:</strong> Gõ nhiều dấu Space hay Enter liên tiếp bên trong <code class="code-inline">&lt;p&gt;</code> sẽ bị trình duyệt <strong>gộp thành 1 dấu cách đơn</strong>.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="space-y-3">
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1">Chỉ số dưới &amp; Chỉ số trên</p>
+              <div class="flex items-center justify-between text-xs bg-white p-2.5 rounded-lg border border-slate-200 mb-2">
+                <span><code class="code-inline">H&lt;sub&gt;2&lt;/sub&gt;O</code> (sub = dưới)</span>
+                <span class="font-bold text-base text-indigo-700">→ H<sub>2</sub>O</span>
+              </div>
+              <div class="flex items-center justify-between text-xs bg-white p-2.5 rounded-lg border border-slate-200">
+                <span><code class="code-inline">x&lt;sup&gt;2&lt;/sup&gt;</code> (sup = trên)</span>
+                <span class="font-bold text-base text-indigo-700">→ x<sup>2</sup></span>
+              </div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="font-bold text-slate-900 mb-1">Định dạng màu bằng thuộc tính <code class="code-inline">style</code></p>
+              <p class="text-xs leading-relaxed mb-2">Cú pháp chuẩn: <code class="code-inline">&lt;p style="color: red;"&gt;Nội dung&lt;/p&gt;</code></p>
+              <p class="text-xs text-rose-700 bg-rose-50 px-2.5 py-1.5 rounded-lg border border-rose-200">
+                <strong>Cẩn thận bẫy:</strong> Phải dùng <code class="font-mono font-bold">color</code> bên trong <code class="font-mono font-bold">style="..."</code>. Các kiểu <code class="font-mono">text-color</code>, <code class="font-mono">font-color</code> hay <code class="font-mono">color="red"</code> đều SAI!
+              </p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 3 -->
+      <article id="mod-3" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Chủ đề 3</span>
+            <h3 class="text-lg font-bold text-slate-900">Danh sách trong HTML</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50">
+            <input type="checkbox" class="mod-check w-4 h-4 accent-emerald-600" data-mod="3">
+            <span>Đã hiểu chủ đề 3</span>
+          </label>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200">
+            <p class="font-bold text-indigo-900 mb-1">1. Có thứ tự: <code class="code-inline">&lt;ol&gt;</code> + <code class="code-inline">&lt;li&gt;</code></p>
+            <p class="text-xs text-slate-700 mb-2"><em>Ordered List</em> — mặc định đánh số 1, 2, 3...</p>
+            <p class="text-xs text-slate-700">Thuộc tính <code class="code-inline">type</code> hợp lệ của <code class="code-inline">&lt;ol&gt;</code>:</p>
+            <ul class="mt-1 space-y-0.5 text-xs text-slate-800 font-mono">
+              <li>type="1" → 1, 2, 3</li>
+              <li>type="A" → A, B, C</li>
+              <li>type="a" → a, b, c</li>
+              <li>type="I" → I, II, III</li>
+              <li>type="i" → i, ii, iii</li>
+            </ul>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">2. Không thứ tự: <code class="code-inline">&lt;ul&gt;</code> + <code class="code-inline">&lt;li&gt;</code></p>
+            <p class="text-xs text-slate-700 mb-2"><em>Unordered List</em> — dùng dấu đầu dòng (chấm tròn, ô vuông...).</p>
+            <p class="text-xs text-slate-700">Giá trị kiểu dấu như <code class="code-inline">disc</code>, <code class="code-inline">circle</code>, <code class="code-inline">square</code> chỉ dành cho <code class="code-inline">&lt;ul&gt;</code>.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <p class="font-bold text-slate-900 mb-1">3. Danh sách mô tả: <code class="code-inline">&lt;dl&gt;</code></p>
+            <p class="text-xs text-slate-700"><em>Description List</em> — gồm <code class="code-inline">&lt;dt&gt;</code> (từ khóa) và <code class="code-inline">&lt;dd&gt;</code> (mô tả). Mỗi mục trong <code class="code-inline">&lt;ol&gt;</code> và <code class="code-inline">&lt;ul&gt;</code> đều dùng <code class="code-inline">&lt;li&gt;</code>.</p>
+          </div>
+        </div>
+        <div class="text-xs bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-3.5">
+          <strong>Bẫy hay gặp (Phần III Câu 4):</strong> Nếu viết <code class="font-mono font-bold">&lt;ol type="disc"&gt;</code>, vì <code class="font-mono">"disc"</code> không hợp lệ với <code class="font-mono">&lt;ol&gt;</code> nên trình duyệt <strong>bỏ qua</strong> và vẫn hiển thị danh sách <strong>có thứ tự mặc định 1, 2, 3</strong>. Muốn ra A, B, C phải sửa thành <code class="font-mono font-bold">&lt;ol type="A"&gt;</code>.
+        </div>
+      </article>
+
+      <!-- MODULE 4 -->
+      <article id="mod-4" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Chủ đề 4</span>
+            <h3 class="text-lg font-bold text-slate-900">Tạo Bảng (<code class="code-inline">&lt;table&gt;</code>) &amp; Gộp ô (<code class="code-inline">colspan</code>, <code class="code-inline">rowspan</code>)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50">
+            <input type="checkbox" class="mod-check w-4 h-4 accent-emerald-600" data-mod="4">
+            <span>Đã hiểu chủ đề 4</span>
+          </label>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 items-start">
+          <div class="space-y-2.5 text-sm text-slate-700">
+            <ul class="space-y-1.5 text-xs sm:text-sm">
+              <li><code class="code-inline">&lt;table border="1" width="60%"&gt;</code>: Khai báo bảng; <code class="code-inline">border="1"</code> tạo viền dày 1 pixel; <code class="code-inline">width="60%"</code> chiếm 60% chiều rộng khung chứa.</li>
+              <li><code class="code-inline">&lt;tr&gt;</code> (table row): Khai báo <strong>1 hàng</strong> (đếm số cặp <code class="code-inline">&lt;tr&gt;</code> = số hàng).</li>
+              <li><code class="code-inline">&lt;th&gt;</code> (table header): Ô tiêu đề — mặc định <strong>in đậm và căn giữa</strong>.</li>
+              <li><code class="code-inline">&lt;td&gt;</code> (table data): Ô dữ liệu thường — mặc định <strong>chữ thường và căn trái</strong>. Có thể lồng <code class="code-inline">&lt;ul&gt;</code>, <code class="code-inline">&lt;ol&gt;</code>, ảnh... vào bên trong <code class="code-inline">&lt;td&gt;</code>.</li>
+              <li><code class="code-inline">rowspan="2"</code>: Gộp 2 ô theo <strong>chiều dọc (2 hàng)</strong>.</li>
+              <li><code class="code-inline">colspan="2"</code>: Gộp 2 ô theo <strong>chiều ngang (2 cột)</strong>.</li>
+              <li><strong>Nhớ kỹ:</strong> Cả <code class="code-inline">rowspan</code> và <code class="code-inline">colspan</code> dùng được cho <strong>cả <code class="code-inline">&lt;th&gt;</code> lẫn <code class="code-inline">&lt;td&gt;</code></strong>!</li>
+            </ul>
+          </div>
+          <div class="space-y-2.5">
+            <p class="text-xs font-semibold text-slate-500 uppercase">Ví dụ thực tế trong đề cương (3 hàng × 3 cột)</p>
+            <table class="preview-table rounded-lg overflow-hidden">
+              <tr>
+                <th rowspan="2">Họ và tên<br><span class="text-[11px] font-normal text-indigo-700">(rowspan="2")</span></th>
+                <th colspan="2">Điểm Tin học <span class="text-[11px] font-normal text-indigo-700">(colspan="2")</span></th>
+              </tr>
+              <tr>
+                <th>Giữa kì</th>
+                <th>Cuối kì</th>
+              </tr>
+              <tr>
+                <td>Nguyễn Văn An</td>
+                <td>8.5</td>
+                <td>9.0</td>
+              </tr>
+            </table>
+            <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+              <strong>Mẹo đếm ô hàng 2:</strong> Cột 1 của hàng 2 đã bị ô <em>"Họ và tên"</em> (<code class="font-mono">rowspan="2"</code>) chiếm chỗ từ hàng 1 đổ xuống, nên hàng 2 chỉ viết thêm 2 ô (<code class="font-mono">Giữa kì</code> và <code class="font-mono">Cuối kì</code>). Nếu xóa <code class="font-mono">Cuối kì</code> thì hàng 2 sẽ bị khuyết cột 3!
+            </p>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 5 -->
+      <article id="mod-5" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Chủ đề 5</span>
+            <h3 class="text-lg font-bold text-slate-900">Siêu liên kết (<code class="code-inline">&lt;a&gt;</code>) &amp; Đường dẫn tệp</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50">
+            <input type="checkbox" class="mod-check w-4 h-4 accent-emerald-600" data-mod="5">
+            <span>Đã hiểu chủ đề 5</span>
+          </label>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700">
+          <div class="space-y-2.5">
+            <p>Thẻ <code class="code-inline">&lt;a href="đích"&gt;Nội dung bấm được&lt;/a&gt;</code> dùng thuộc tính <code class="code-inline">href</code> (<strong>KHÔNG</strong> phải <code class="code-inline">src</code> hay <code class="code-inline">link</code>).</p>
+            <div class="space-y-2">
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">1. Đường dẫn tuyệt đối (ra web ngoài)</p>
+                <p class="text-xs mt-0.5">Ghi đầy đủ <code class="code-inline">https://...</code> — ví dụ: <code class="code-inline">&lt;a href="https://moet.gov.vn"&gt;Bộ GD&amp;ĐT&lt;/a&gt;</code></p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">2. Liên kết nội trang (cuộn trong cùng trang)</p>
+                <p class="text-xs mt-0.5">Bắt buộc có dấu <code class="code-inline">#</code> trước tên <code class="code-inline">id</code>: <code class="code-inline">&lt;a href="#lienhe"&gt;Liên hệ&lt;/a&gt;</code> sẽ nhảy tới thẻ có <code class="code-inline">id="lienhe"</code>.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                <p class="font-bold text-slate-900">3. Dùng hình ảnh làm siêu liên kết</p>
+                <p class="text-xs mt-0.5">Đặt thẻ <code class="code-inline">&lt;img&gt;</code> <strong>lồng bên trong</strong> cặp <code class="code-inline">&lt;a&gt;...&lt;/a&gt;</code>:<br>
+                <code class="code-inline">&lt;a href="tintuc.html"&gt;&lt;img src="truonghoc.jpg"&gt;&lt;/a&gt;</code></p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-900 text-slate-100 rounded-xl p-4 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-300">Sơ đồ đường dẫn tương đối (hay thi nhất)</p>
+            <pre class="font-mono text-xs text-emerald-300 leading-relaxed">📁 WEBSITE/
+ ├── 📄 index.html
+ ├── 📁 tintuc/
+ │    └── 📄 hoatdong.html
+ └── 📁 images/
+      └── 🖼️ banner.jpg</pre>
+            <div class="space-y-2 text-xs border-t border-slate-700 pt-3">
+              <p><span class="text-amber-300 font-semibold">Đi XUỐNG thư mục con:</span> Từ <code class="text-white">index.html</code> tới <code class="text-white">hoatdong.html</code>:<br>
+              → <code class="text-sky-300">href="tintuc/hoatdong.html"</code></p>
+              <p><span class="text-rose-300 font-semibold">Đi NGƯỢC LÊN thư mục cha:</span> Từ <code class="text-white">tintuc/hoatdong.html</code> quay về <code class="text-white">index.html</code>:<br>
+              → Bắt buộc dùng <code class="text-rose-300 font-bold">../</code>: <code class="text-sky-300">href="../index.html"</code></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 6 -->
+      <article id="mod-6" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Chủ đề 6</span>
+            <h3 class="text-lg font-bold text-slate-900">Ảnh, Âm thanh, Video &amp; Khung nội tuyến (<code class="code-inline">&lt;iframe&gt;</code>)</h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50">
+            <input type="checkbox" class="mod-check w-4 h-4 accent-emerald-600" data-mod="6">
+            <span>Đã hiểu chủ đề 6</span>
+          </label>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-2.5 font-bold">Thẻ</th>
+                <th class="p-2.5 font-bold">Loại thẻ</th>
+                <th class="p-2.5 font-bold">Thuộc tính bắt buộc / hay hỏi</th>
+                <th class="p-2.5 font-bold">Cú pháp chuẩn</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr>
+                <td class="p-2.5 font-mono font-semibold text-indigo-700">&lt;img&gt;</td>
+                <td class="p-2.5">Thẻ đơn</td>
+                <td class="p-2.5"><code class="code-inline">src</code> (đường dẫn), <code class="code-inline">alt</code> (chữ thay thế khi lỗi ảnh), <code class="code-inline">width</code>, <code class="code-inline">height</code></td>
+                <td class="p-2.5 font-mono text-xs">&lt;img src="images/sodo.png" alt="Sơ đồ" width="500"&gt;</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-mono font-semibold text-indigo-700">&lt;audio&gt;</td>
+                <td class="p-2.5">Thẻ đôi</td>
+                <td class="p-2.5"><code class="code-inline">src</code>, <code class="code-inline">controls</code> (để hiện nút phát/tạm dừng)</td>
+                <td class="p-2.5 font-mono text-xs">&lt;audio src="nhac.mp3" controls&gt;&lt;/audio&gt;</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-mono font-semibold text-indigo-700">&lt;video&gt;</td>
+                <td class="p-2.5">Thẻ đôi</td>
+                <td class="p-2.5"><code class="code-inline">src</code>, <code class="code-inline">controls</code>, <code class="code-inline">width</code>, <code class="code-inline">height</code></td>
+                <td class="p-2.5 font-mono text-xs">&lt;video src="clip.mp4" width="640" controls&gt;&lt;/video&gt;</td>
+              </tr>
+              <tr>
+                <td class="p-2.5 font-mono font-semibold text-indigo-700">&lt;iframe&gt;</td>
+                <td class="p-2.5"><strong>Thẻ đôi!</strong></td>
+                <td class="p-2.5"><code class="code-inline">src</code> (nhúng web khác), <code class="code-inline">width</code>, <code class="code-inline">height</code>. Phải có <code class="code-inline">&lt;/iframe&gt;</code></td>
+                <td class="p-2.5 font-mono text-xs">&lt;iframe src="https://..." width="700"&gt;&lt;/iframe&gt;</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Interactive Image Aspect Ratio Calculator -->
+        <div class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-800">Công cụ thử tính tỷ lệ ảnh (giống Phần III Câu 5)</p>
+            <span class="text-xs text-indigo-700">Chỉ ghi <code class="font-mono font-bold">width</code> → trình duyệt tự tính <code class="font-mono font-bold">height</code> giữ nguyên tỷ lệ gốc!</span>
+          </div>
+          <div class="grid sm:grid-cols-4 gap-3 items-end">
+            <div>
+              <label for="calc-orig-w" class="block text-xs font-medium text-slate-700 mb-1">Rộng gốc (px)</label>
+              <input id="calc-orig-w" type="number" min="1" value="600" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+              <label for="calc-orig-h" class="block text-xs font-medium text-slate-700 mb-1">Cao gốc (px)</label>
+              <input id="calc-orig-h" type="number" min="1" value="300" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+              <label for="calc-new-w" class="block text-xs font-medium text-slate-700 mb-1">Đặt width mới (px)</label>
+              <input id="calc-new-w" type="number" min="1" value="700" class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div class="bg-white border border-indigo-200 rounded-lg p-2.5 text-xs">
+              <p class="text-slate-500">Kết quả hiển thị:</p>
+              <p id="calc-result" class="font-bold text-indigo-700 text-sm mt-0.5">700 × 350 px (tỷ lệ 2 : 1)</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- MODULE 7 -->
+      <article id="mod-7" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+          <div>
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">Chủ đề 7</span>
+            <h3 class="text-lg font-bold text-slate-900">Biểu mẫu (<code class="code-inline">&lt;form&gt;</code>), <code class="code-inline">&lt;input&gt;</code> &amp; <code class="code-inline">&lt;label&gt;</code></h3>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-emerald-50">
+            <input type="checkbox" class="mod-check w-4 h-4 accent-emerald-600" data-mod="7">
+            <span>Đã hiểu chủ đề 7</span>
+          </label>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 items-start">
+          <div class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+            <p><code class="code-inline">&lt;input type="password"&gt;</code>: Ô nhập mật khẩu, tự động che ký tự thành dấu chấm tròn (•) hoặc hoa thị (*). <em>(Không dùng hidden, secret, private!)</em></p>
+            <p><code class="code-inline">&lt;input type="radio"&gt;</code>: Nút chọn tròn — <strong>chỉ chọn được 1</strong> trong cùng nhóm. <strong>Điều kiện bắt buộc:</strong> các nút cùng nhóm phải có <strong>cùng thuộc tính <code class="code-inline">name</code></strong> (ví dụ <code class="code-inline">name="gioitinh"</code>), còn <code class="code-inline">value</code> khác nhau.</p>
+            <p><code class="code-inline">&lt;input type="checkbox"&gt;</code>: Ô kiểm vuông — cho phép <strong>chọn nhiều</strong> phương án cùng lúc (như chọn nhiều sở thích).</p>
+            <p><code class="code-inline">&lt;label for="hoten"&gt;</code>: Gắn nhãn cho ô <code class="code-inline">&lt;input id="hoten"&gt;</code>. Thuộc tính <code class="code-inline">for</code> của <code class="code-inline">&lt;label&gt;</code> phải <strong>trùng khớp với <code class="code-inline">id</code></strong> của <code class="code-inline">&lt;input&gt;</code> để bấm vào chữ là con trỏ tự nhảy vào ô nhập!</p>
+          </div>
+
+          <!-- Live Interactive Form Demo -->
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+            <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Thử bấm trực tiếp để nhớ bản chất</p>
+            <div>
+              <label for="demo-hoten" class="block text-xs font-semibold text-indigo-700 cursor-pointer mb-1">
+                Họ và tên (bấm thử vào dòng chữ này!):
+              </label>
+              <input id="demo-hoten" type="text" placeholder="Con trỏ nhảy vào đây nhờ for='demo-hoten'" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+              <label for="demo-pass" class="block text-xs font-semibold text-slate-700 mb-1">Mật khẩu (<code class="font-mono">type="password"</code>):</label>
+              <input id="demo-pass" type="password" value="tin12html" class="w-full px-3 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div class="flex flex-wrap gap-6 text-xs">
+              <div>
+                <p class="font-semibold text-slate-700 mb-1">Radio (cùng <code class="font-mono">name="gt"</code>):</p>
+                <div class="flex items-center gap-3">
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="demo-gt" value="nam" checked class="accent-indigo-600"> Nam</label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="demo-gt" value="nu" class="accent-indigo-600"> Nữ</label>
+                </div>
+              </div>
+              <div>
+                <p class="font-semibold text-slate-700 mb-1">Checkbox (chọn nhiều):</p>
+                <div class="flex items-center gap-3">
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" checked class="accent-indigo-600"> Nhạc</label>
+                  <label class="inline-flex items-center gap-1 cursor-pointer"><input type="checkbox" checked class="accent-indigo-600"> Thể thao</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- COMMON TRAPS SUMMARY -->
+      <article id="mod-traps" class="bg-rose-50/70 border border-rose-200 rounded-2xl p-5 sm:p-6 space-y-3">
+        <h3 class="text-base sm:text-lg font-bold text-rose-900">Tổng hợp 6 bẫy cú pháp dễ mất điểm nhất trong đề cương</h3>
+        <div class="grid sm:grid-cols-2 gap-3 text-xs sm:text-sm text-rose-950">
+          <div class="bg-white/90 rounded-xl p-3 border border-rose-100">
+            <strong>1. Nhầm <code class="font-mono">href</code> và <code class="font-mono">src</code>:</strong> Chỉ <code class="font-mono">&lt;a&gt;</code> dùng <code class="font-mono">href</code>. Còn <code class="font-mono">&lt;img&gt;</code>, <code class="font-mono">&lt;audio&gt;</code>, <code class="font-mono">&lt;video&gt;</code>, <code class="font-mono">&lt;iframe&gt;</code> đều dùng <code class="font-mono">src</code> (không có <code class="font-mono">source</code> hay <code class="font-mono">link</code>).
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-rose-100">
+            <strong>2. Quên <code class="font-mono">controls</code> và thẻ đóng <code class="font-mono">&lt;/iframe&gt;</code>:</strong> <code class="font-mono">&lt;audio&gt;</code>, <code class="font-mono">&lt;video&gt;</code> thiếu <code class="font-mono">controls</code> sẽ không hiện nút bấm; <code class="font-mono">&lt;iframe&gt;</code> là thẻ đôi bắt buộc có <code class="font-mono">&lt;/iframe&gt;</code>.
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-rose-100">
+            <strong>3. Nhầm <code class="font-mono">&lt;title&gt;</code> với <code class="font-mono">&lt;h1&gt;</code>:</strong> <code class="font-mono">&lt;title&gt;</code> nằm trong <code class="font-mono">&lt;head&gt;</code> nên chỉ hiện ở tab trình duyệt, không hiện trong trang.
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-rose-100">
+            <strong>4. Quên <code class="font-mono">../</code> khi đi từ thư mục con lên cha:</strong> Từ <code class="font-mono">tintuc/hoatdong.html</code> về <code class="font-mono">index.html</code> phải viết <code class="font-mono">../index.html</code>.
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-rose-100">
+            <strong>5. Nhầm thuộc tính của <code class="font-mono">radio</code> &amp; <code class="font-mono">label</code>:</strong> Radio cùng nhóm phải cùng <code class="font-mono">name</code> (không phải <code class="font-mono">id</code> hay <code class="font-mono">value</code>); <code class="font-mono">&lt;label&gt;</code> dùng <code class="font-mono">for</code> khớp với <code class="font-mono">id</code>.
+          </div>
+          <div class="bg-white/90 rounded-xl p-3 border border-rose-100">
+            <strong>6. Nhầm <code class="font-mono">alt</code> thành <code class="font-mono">text</code> / <code class="font-mono">title</code>:</strong> Văn bản thay thế khi ảnh không tải được là <code class="font-mono">alt</code>.
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-center">
+          <button id="btn-jump-test-bottom" type="button" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-sm transition">
+            Đã đọc xong kiến thức — Bắt đầu làm bài Test (29 câu) →
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== TAB 2: TEST ==================== -->
+    <section id="view-test" class="hidden space-y-6">
+      <!-- Test Control Bar -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Bài Test Cú pháp HTML (Đề cương Tin 12)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Gồm 17 câu Trắc nghiệm (Câu 8–24) • 6 câu Đúng–Sai (24 ý) • 6 bài Tự luận sửa lỗi &amp; tính toán.</p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+              <button id="mode-practice" type="button" class="px-3 py-1.5 rounded-lg transition bg-white text-indigo-700 shadow-sm">
+                Luyện tập (xem ngay)
+              </button>
+              <button id="mode-exam" type="button" class="px-3 py-1.5 rounded-lg transition text-slate-600 hover:text-slate-900">
+                Thi thử (chấm tổng)
+              </button>
+            </div>
+            <button id="btn-submit-test" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+              Nộp bài &amp; Chấm điểm
+            </button>
+            <button id="btn-reset-test" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+              Làm lại
+            </button>
+          </div>
+        </div>
+
+        <!-- Section Filters & Live Stats -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+            <button type="button" data-filter="all" class="sec-filter px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200">Tất cả</button>
+            <button type="button" data-filter="p1" class="sec-filter px-3 py-1.5 rounded-lg bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Phần I (17 câu)</button>
+            <button type="button" data-filter="p2" class="sec-filter px-3 py-1.5 rounded-lg bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Phần II Đúng–Sai (6 câu)</button>
+            <button type="button" data-filter="p3" class="sec-filter px-3 py-1.5 rounded-lg bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Phần III Tự luận (6 câu)</button>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 cursor-pointer select-none">
+              <input id="toggle-only-wrong" type="checkbox" class="w-4 h-4 accent-rose-600">
+              <span>Chỉ hiện câu làm sai</span>
+            </label>
+            <span id="test-answered-pill" class="text-xs font-semibold bg-slate-100 text-slate-700 px-3 py-1 rounded-full">
+              Đã chọn: 0 / 41 ý
+            </span>
+          </div>
+        </div>
+
+        <!-- Score Result Banner (shown after submit) -->
+        <div id="score-banner" class="hidden rounded-xl p-4 border"></div>
+      </div>
+
+      <!-- Questions Container -->
+      <div id="test-container" class="space-y-6"></div>
+    </section>
+
+    <!-- ==================== TAB 3: CHEAT SHEET ==================== -->
+    <section id="view-cheat" class="hidden space-y-5">
+      <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Bảng tra cứu nhanh cú pháp HTML</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Gõ tên thẻ hoặc thuộc tính (ví dụ: <code class="code-inline">href</code>, <code class="code-inline">rowspan</code>, <code class="code-inline">radio</code>) để tra cứu trong 1 giây.</p>
+          </div>
+          <input id="cheat-search" type="search" placeholder="Tìm thẻ hoặc thuộc tính..." class="w-full sm:w-64 px-3.5 py-2 text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white">
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 text-xs font-semibold">
+          <button type="button" data-cat="all" class="cheat-cat px-3 py-1.5 rounded-lg bg-indigo-600 text-white">Tất cả</button>
+          <button type="button" data-cat="Cấu trúc & Văn bản" class="cheat-cat px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Cấu trúc &amp; Văn bản</button>
+          <button type="button" data-cat="Danh sách & Bảng" class="cheat-cat px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Danh sách &amp; Bảng</button>
+          <button type="button" data-cat="Liên kết & Media" class="cheat-cat px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Liên kết &amp; Media</button>
+          <button type="button" data-cat="Biểu mẫu" class="cheat-cat px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200">Biểu mẫu</button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="p-3 font-bold">Thẻ / Thuộc tính</th>
+                <th class="p-3 font-bold">Nhóm</th>
+                <th class="p-3 font-bold">Công dụng &amp; Lưu ý quan trọng</th>
+                <th class="p-3 font-bold">Ví dụ chuẩn</th>
+              </tr>
+            </thead>
+            <tbody id="cheat-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- In-page Reset Confirmation Modal -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 space-y-4">
+      <h3 class="text-base font-bold text-slate-900">Làm lại toàn bộ bài Test?</h3>
+      <p class="text-sm text-slate-600">Tất cả đáp án bạn đã chọn và bài sửa lỗi đã nhập sẽ được xóa để bạn luyện lại từ đầu.</p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button id="modal-cancel" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold">Hủy</button>
+        <button id="modal-confirm" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold">Xóa &amp; Làm lại</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== GROUNDED DATA FROM GOOGLE DOC ====================
+    const MCQ_QUESTIONS = [
+      {
+        num: 8,
+        q: 'Trong cấu trúc cơ bản của một trang web HTML, cặp thẻ nào chứa toàn bộ nội dung sẽ hiển thị trực tiếp trên vùng làm việc của trình duyệt web?',
+        options: {
+          A: '<head> ... </head>',
+          B: '<title> ... </title>',
+          C: '<body> ... </body>',
+          D: '<meta> ... </meta>'
+        },
+        answer: 'C',
+        explain: 'Cặp thẻ <body>...</body> chứa toàn bộ nội dung hiển thị trực tiếp trên trang web. Các thẻ <head>, <title>, <meta> chứa thông tin mô tả tài liệu và tiêu đề thanh thẻ trình duyệt.'
+      },
+      {
+        num: 9,
+        q: 'Dãy thẻ tiêu đề mục nào trong HTML được sắp xếp theo thứ tự cỡ chữ hiển thị mặc định giảm dần?',
+        options: {
+          A: '<h6>, <h5>, <h4>, <h3>, <h2>, <h1>',
+          B: '<h1>, <h2>, <h3>, <h4>, <h5>, <h6>',
+          C: '<h10>, <h5>, <h3>, <h1>',
+          D: '<p1>, <p2>, <p3>, <p4>'
+        },
+        answer: 'B',
+        explain: 'HTML có 6 cấp thẻ tiêu đề mục từ <h1> đến <h6>, trong đó <h1> có cỡ chữ mặc định lớn nhất và giảm dần đến <h6> nhỏ nhất. Các thẻ <h10>, <p1>–<p4> không tồn tại trong HTML.'
+      },
+      {
+        num: 10,
+        q: 'Để định dạng màu chữ đỏ cho một đoạn văn bản trong HTML bằng thuộc tính style, cú pháp nào sau đây đúng?',
+        options: {
+          A: '<p style="color: red;">Nội dung</p>',
+          B: '<p style="text-color: red;">Nội dung</p>',
+          C: '<p font-color="red">Nội dung</p>',
+          D: '<p color="red">Nội dung</p>'
+        },
+        answer: 'A',
+        explain: 'Cú pháp định dạng bằng thuộc tính style trong HTML5 là style="thuộc_tính: giá_trị;". Thuộc tính quy định màu chữ là color (không phải text-color, font-color hay color viết ngoài style).'
+      },
+      {
+        num: 11,
+        q: 'Để hiển thị công thức hóa học của nước là H₂O trên trang web, đoạn mã HTML nào sau đây chính xác?',
+        options: {
+          A: 'H<sup>2</sup>O',
+          B: 'H<sub>2</sub>O',
+          C: 'H<small>2</small>O',
+          D: 'H<down>2</down>O'
+        },
+        answer: 'B',
+        explain: 'Thẻ <sub> tạo chỉ số dưới (như H₂O), còn <sup> tạo chỉ số trên (như x²). Thẻ <small> chỉ thu nhỏ cỡ chữ và không có thẻ <down> trong HTML.'
+      },
+      {
+        num: 12,
+        q: 'Cặp thẻ nào sau đây được dùng để tạo một danh sách có đánh số thứ tự (1, 2, 3...) trong HTML?',
+        options: {
+          A: '<ul>, <li>',
+          B: '<ol>, <li>',
+          C: '<dl>, <dt>',
+          D: '<table>, <tr>'
+        },
+        answer: 'B',
+        explain: 'Cặp thẻ <ol> (ordered list) kết hợp với <li> tạo danh sách có thứ tự (mặc định 1, 2, 3...). <ul> tạo danh sách không thứ tự, <dl>/<dt> tạo danh sách mô tả, <table>/<tr> tạo bảng.'
+      },
+      {
+        num: 13,
+        q: 'Thuộc tính nào sau đây của thẻ <a> dùng để chỉ định địa chỉ trang web hoặc đường dẫn tới tài liệu mà siêu liên kết trỏ tới?',
+        options: {
+          A: 'src',
+          B: 'link',
+          C: 'href',
+          D: 'target'
+        },
+        answer: 'C',
+        explain: 'Thuộc tính href của thẻ <a> chỉ định địa chỉ URL hoặc đường dẫn tài liệu đích của siêu liên kết. target quy định nơi mở liên kết; src dùng cho thẻ chèn tài nguyên như <img>, <audio>, <video>, <iframe>.'
+      },
+      {
+        num: 14,
+        q: 'Trong một trang web dài, để tạo siêu liên kết giúp người dùng di chuyển nhanh đến phần có mã định danh id="lienhe" nằm ngay trong trang web đó, cú pháp nào sau đây là đúng?',
+        options: {
+          A: '<a href="#lienhe">Liên hệ</a>',
+          B: '<a href="lienhe">Liên hệ</a>',
+          C: '<a id="#lienhe">Liên hệ</a>',
+          D: '<a href="@lienhe">Liên hệ</a>'
+        },
+        answer: 'A',
+        explain: 'Để liên kết đến một phần tử có mã định danh id trong cùng trang web, giá trị của thuộc tính href phải bắt đầu bằng dấu # theo sau là tên id (href="#lienhe").'
+      },
+      {
+        num: 15,
+        q: 'Trong trang web giới thiệu của trường, để khi người dùng nhấp chuột vào hình ảnh truonghoc.jpg thì trình duyệt chuyển hướng đến trang tintuc.html, đoạn mã HTML nào sau đây là đúng?',
+        options: {
+          A: '<a href="tintuc.html"><img src="truonghoc.jpg"></a>',
+          B: '<img src="truonghoc.jpg"><a href="tintuc.html"></a>',
+          C: '<a href="truonghoc.jpg"><img src="tintuc.html"></a>',
+          D: '<img src="truonghoc.jpg" href="tintuc.html">'
+        },
+        answer: 'A',
+        explain: 'Để tạo liên kết bằng hình ảnh, đặt thẻ <img src="truonghoc.jpg"> bên trong cặp thẻ <a href="tintuc.html">...</a>. Phương án B đặt ảnh ngoài thẻ <a>, C nhầm đường dẫn trang đích và ảnh, D sai vì <img> không có thuộc tính href.'
+      },
+      {
+        num: 16,
+        q: 'Trong thẻ <img>, thuộc tính nào dùng để cung cấp văn bản thay thế mô tả hình ảnh khi trình duyệt không tải được ảnh?',
+        options: {
+          A: 'title',
+          B: 'src',
+          C: 'alt',
+          D: 'caption'
+        },
+        answer: 'C',
+        explain: 'Thuộc tính alt (alternative text) của thẻ <img> hiển thị văn bản mô tả thay thế khi ảnh không tải được và hỗ trợ trình đọc màn hình. src chỉ định đường dẫn ảnh, title hiển thị chú thích khi di chuột qua.'
+      },
+      {
+        num: 17,
+        q: 'Thẻ HTML nào sau đây được dùng để nhúng một trang web khác vào bên trong trang web hiện tại?',
+        options: {
+          A: '<embed>',
+          B: '<iframe>',
+          C: '<frameset>',
+          D: '<portal>'
+        },
+        answer: 'B',
+        explain: 'Thẻ <iframe> (inline frame – khung nội tuyến) được dùng để nhúng một trang web hoặc tài liệu HTML khác vào bên trong trang web hiện tại.'
+      },
+      {
+        num: 18,
+        q: 'Thẻ HTML nào sau đây được dùng để nhúng trực tiếp một tệp tin âm thanh vào trang web?',
+        options: {
+          A: '<audio>',
+          B: '<sound>',
+          C: '<music>',
+          D: '<mp3>'
+        },
+        answer: 'A',
+        explain: 'Trong HTML5, thẻ <audio> được dùng để chèn trực tiếp tệp tin âm thanh vào trang web. Các thẻ <sound>, <music>, <mp3> không có trong chuẩn HTML5.'
+      },
+      {
+        num: 19,
+        q: 'Cho câu lệnh <img src="images/logo.png" width="200">. Khi chỉ khai báo thuộc tính width mà không khai báo height, trình duyệt sẽ xử lý chiều cao của ảnh như thế nào?',
+        options: {
+          A: 'Đặt chiều cao mặc định bằng 0 pixel làm hình ảnh bị ẩn đi.',
+          B: 'Tự động tính toán chiều cao tương ứng để giữ nguyên tỉ lệ gốc.',
+          C: 'Kéo giãn chiều cao bằng đúng 200 pixel để tạo thành hình vuông.',
+          D: 'Giữ nguyên chiều cao gốc ban đầu khiến hình ảnh bị biến dạng.'
+        },
+        answer: 'B',
+        explain: 'Khi chỉ khai báo một trong hai thuộc tính width hoặc height của thẻ <img>, trình duyệt tự động tính chiều còn lại tương ứng để giữ nguyên tỉ lệ khung hình gốc, tránh làm ảnh bị biến dạng.'
+      },
+      {
+        num: 20,
+        q: 'Để tạo nhóm nút chọn (radio button) cho phép người dùng chỉ được chọn duy nhất một giới tính (Nam hoặc Nữ) trong biểu mẫu HTML, hai thẻ <input type="radio"> bắt buộc phải thỏa mãn điều kiện nào?',
+        options: {
+          A: 'Có cùng giá trị thuộc tính id.',
+          B: 'Có cùng giá trị thuộc tính value.',
+          C: 'Có cùng giá trị thuộc tính name.',
+          D: 'Đặt bên ngoài thẻ <form>.'
+        },
+        answer: 'C',
+        explain: 'Các nút chọn <input type="radio"> thuộc cùng một nhóm lựa chọn duy nhất bắt buộc phải có cùng giá trị thuộc tính name (thuộc tính value phải khác nhau để phân biệt lựa chọn và id phải là duy nhất trên trang).'
+      },
+      {
+        num: 21,
+        q: 'Câu nào sau đây nêu lên điểm khác biệt cơ bản giữa phần tử <input type="checkbox"> và <input type="radio"> trên biểu mẫu web?',
+        options: {
+          A: 'Phần tử checkbox chỉ nhập được chữ số, còn radio chỉ nhập được kí tự văn bản.',
+          B: 'Phần tử checkbox cho phép chọn nhiều phương án, còn radio chỉ chọn một phương án trong nhóm.',
+          C: 'Phần tử checkbox tạo danh sách thả xuống, còn radio tạo ô nhập mật khẩu bảo mật.',
+          D: 'Phần tử checkbox dùng để gửi dữ liệu biểu mẫu, còn radio dùng để xóa dữ liệu.'
+        },
+        answer: 'B',
+        explain: 'checkbox (ô kiểm) cho phép chọn đồng thời nhiều phương án (hoặc không chọn), còn radio (nút chọn) chỉ cho phép chọn một phương án duy nhất trong cùng nhóm.'
+      },
+      {
+        num: 22,
+        q: 'Để khi người dùng nhấp chuột vào nhãn văn bản "Họ và tên:" thì con trỏ soạn thảo tự động nhảy vào ô nhập liệu <input id="hoten">, thẻ <label> cần sử dụng thuộc tính nào sau đây?',
+        options: {
+          A: 'name="hoten"',
+          B: 'for="hoten"',
+          C: 'target="hoten"',
+          D: 'link="hoten"'
+        },
+        answer: 'B',
+        explain: 'Thuộc tính for của thẻ <label> có giá trị trùng với thuộc tính id của phần tử <input> (for="hoten" khớp với id="hoten") giúp liên kết nhãn với ô nhập liệu tương ứng.'
+      },
+      {
+        num: 23,
+        q: 'Khi thiết kế biểu mẫu đăng ký câu lạc bộ cho phép học sinh có thể chọn đồng thời nhiều sở thích (như Âm nhạc, Thể thao, Hội họa), ta nên sử dụng loại phần tử <input> nào sau đây?',
+        options: {
+          A: '<input type="radio">',
+          B: '<input type="checkbox">',
+          C: '<input type="text">',
+          D: '<input type="submit">'
+        },
+        answer: 'B',
+        explain: 'Để cho phép người dùng chọn đồng thời nhiều phương án trong danh sách tùy chọn, ta dùng phần tử ô kiểm <input type="checkbox">.'
+      },
+      {
+        num: 24,
+        q: 'Trong biểu mẫu đăng nhập tài khoản, để các kí tự nhập vào ô mật khẩu được che giấu khi hiển thị trên màn hình (như dấu chấm tròn hoặc dấu hoa thị), ta cần sử dụng khai báo nào sau đây?',
+        options: {
+          A: '<input type="hidden">',
+          B: '<input type="secret">',
+          C: '<input type="password">',
+          D: '<input type="private">'
+        },
+        answer: 'C',
+        explain: 'Khai báo <input type="password"> tạo ô nhập mật khẩu có che giấu kí tự hiển thị bằng dấu chấm tròn hoặc dấu hoa thị. type="hidden" là trường ẩn hoàn toàn; secret và private không phải kiểu hợp lệ.'
+      }
+    ];
+
+    const TF_QUESTIONS = [
+      {
+        num: 1,
+        stem: 'Bạn Minh tạo trang chủ (tệp index.html) cho Câu lạc bộ Tin học với đoạn mã nguồn đầu tiên như sau:',
+        code: `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>CLB Tin học NBK</title>
+</head>
+<body>
+    <h1>Chào mừng đến với CLB Tin học</h1>
+    <p>Nơi chia sẻ đam mê lập trình và thiết kế web.</p>
+</body>
+</html>`,
+        items: [
+          { key: 'a', text: 'Dòng khai báo <!DOCTYPE html> cho trình duyệt biết tài liệu được viết theo chuẩn HTML5.', ans: true, explain: 'Đúng: Khai báo <!DOCTYPE html> đặt ở dòng đầu tiên nhằm thông báo cho trình duyệt tài liệu tuân theo chuẩn HTML5.' },
+          { key: 'b', text: 'Dòng chữ “CLB Tin học NBK” sẽ hiển thị dưới dạng tiêu đề lớn ở đầu vùng nội dung trang web.', ans: false, explain: 'Sai: Dòng chữ “CLB Tin học NBK” nằm trong cặp thẻ <title>...</title> thuộc phần <head>, nên chỉ hiển thị trên thanh tiêu đề/thẻ (tab) của trình duyệt, không hiển thị trong vùng nội dung trang web.' },
+          { key: 'c', text: 'Trong cấu trúc phân cấp các phần tử HTML của tài liệu trên, phần tử <h1> và <p> là hai phần tử con trực tiếp của phần tử <body>.', ans: true, explain: 'Đúng: Trong cấu trúc cây phần tử HTML của đoạn mã, <h1> và <p> nằm trực tiếp bên trong cặp thẻ <body>...</body> nên đều là phần tử con trực tiếp của <body>.' },
+          { key: 'd', text: 'Nếu muốn thêm một đường kẻ ngang phân cách giữa tiêu đề <h1> và đoạn văn <p>, Minh có thể chèn thẻ <hr> vào giữa hai thẻ đó.', ans: true, explain: 'Đúng: Thẻ đơn <hr> (horizontal rule) dùng để tạo một đường kẻ ngang phân cách các phần nội dung trên trang web.' }
+        ]
+      },
+      {
+        num: 2,
+        stem: 'Trong tiết thực hành thiết kế trang web đăng tải bài cảm nhận chào mừng ngày Nhà giáo Việt Nam 20/11, bạn H đưa ra các nhận định sau về các thẻ văn bản HTML:',
+        code: '',
+        items: [
+          { key: 'a', text: 'Thẻ <p> dùng để xác định một đoạn văn bản và trình duyệt web thường tạo khoảng cách tách biệt giữa các đoạn văn.', ans: true, explain: 'Đúng: Thẻ <p> định nghĩa một đoạn văn bản, trình duyệt mặc định hiển thị mỗi đoạn trên một khối riêng và tạo khoảng cách tách biệt giữa các đoạn.' },
+          { key: 'b', text: 'Thẻ <br> là thẻ đơn (không có thẻ đóng), dùng để ngắt dòng văn bản ngay tại vị trí đặt thẻ mà không tạo thành đoạn văn mới.', ans: true, explain: 'Đúng: <br> là thẻ rỗng (thẻ đơn), dùng để xuống dòng tại đúng vị trí đặt thẻ trong cùng một đoạn văn bản.' },
+          { key: 'c', text: 'Nếu bạn H gõ liên tiếp nhiều dấu cách (phím Space) hoặc xuống dòng nhiều lần bằng phím Enter trong mã nguồn HTML bên trong cặp thẻ <p>...</p>, trình duyệt sẽ gộp các khoảng trắng và dấu xuống dòng liên tiếp thành một dấu cách đơn khi hiển thị.', ans: true, explain: 'Đúng: Theo quy tắc xử lý văn bản trong HTML, nhiều kí tự khoảng trắng và dấu xuống dòng liên tiếp trong mã nguồn bên trong thẻ <p> sẽ được trình duyệt gộp thành một dấu cách đơn khi hiển thị.' },
+          { key: 'd', text: 'Có thể dùng thẻ <h1> thay thế cho thẻ <p> để trình bày toàn bộ các đoạn văn bản thường trong trang web nhằm tăng kích thước chữ.', ans: false, explain: 'Sai: Thẻ <h1> dùng để xác định tiêu đề chính (mang ý nghĩa cấu trúc ngữ nghĩa), không dùng thay cho <p> chỉ để tăng cỡ chữ. Muốn thay đổi cỡ chữ đoạn văn phải dùng thuộc tính CSS (font-size).' }
+        ]
+      },
+      {
+        num: 3,
+        stem: 'Một học sinh thiết kế bảng tổng kết điểm môn Tin học của các thành viên trong tổ bằng đoạn mã HTML sau:',
+        code: `<table border="1">
+    <tr>
+        <th rowspan="2">Họ và tên</th>
+        <th colspan="2">Điểm Tin học</th>
+    </tr>
+    <tr>
+        <th>Giữa kì</th>
+        <th>Cuối kì</th>
+    </tr>
+    <tr>
+        <td>Nguyễn Văn An</td>
+        <td>8.5</td>
+        <td>9.0</td>
+    </tr>
+</table>`,
+        items: [
+          { key: 'a', text: 'Bảng được tạo thành có cấu trúc gồm 3 hàng và 3 cột.', ans: true, explain: 'Đúng: Đoạn mã có 3 cặp thẻ <tr>...</tr> (3 hàng); mỗi hàng đều chiếm đủ 3 cột (hàng 1: 1 + 2 = 3; hàng 2: 1 cột gộp từ hàng 1 + 2 ô = 3; hàng 3: 3 ô <td>).' },
+          { key: 'b', text: 'Thuộc tính border="1" trong thẻ <table> quy định đường viền của bảng có độ dày 1 pixel.', ans: true, explain: 'Đúng: Thuộc tính border="1" trong thẻ <table> thiết lập hiển thị khung viền bảng và các ô với độ dày 1 pixel.' },
+          { key: 'c', text: 'Ô tiêu đề “Họ và tên” được gộp từ 2 ô theo chiều dọc và ô “Điểm Tin học” được gộp từ 2 ô theo chiều ngang.', ans: true, explain: 'Đúng: rowspan="2" gộp 2 ô theo chiều dọc (2 hàng) cho ô “Họ và tên”; colspan="2" gộp 2 ô theo chiều ngang (2 cột) cho ô “Điểm Tin học”.' },
+          { key: 'd', text: 'Nếu xóa bỏ cặp thẻ <th>Cuối kì</th> ở hàng thứ hai thì bảng vẫn hiển thị đầy đủ 3 cột ở hàng này mà không bị khuyết ô.', ans: false, explain: 'Sai: Ở hàng thứ hai, cột 1 đã do ô “Họ và tên” (rowspan="2") chiếm chỗ nên hàng này cần đủ 2 ô cho cột 2 và cột 3. Nếu xóa <th>Cuối kì</th>, hàng thứ hai sẽ bị khuyết ô ở cột thứ 3.' }
+        ]
+      },
+      {
+        num: 4,
+        stem: 'Nhóm của bạn K xây dựng thời khóa biểu trực tuyến bằng HTML và đưa ra một số ý kiến về cách tổ chức cấu trúc bảng:',
+        code: '',
+        items: [
+          { key: 'a', text: 'Thẻ <tr> dùng để khai báo một hàng trong bảng, còn thẻ <td> dùng để khai báo một ô dữ liệu thông thường.', ans: true, explain: 'Đúng: Trong bảng HTML, <tr> (table row) khai báo một hàng và <td> (table data) khai báo một ô dữ liệu thường.' },
+          { key: 'b', text: 'Nội dung đặt trong cặp thẻ <th> mặc định được trình duyệt hiển thị in đậm và căn giữa ô.', ans: true, explain: 'Đúng: Thẻ <th> (table header) dùng cho ô tiêu đề, mặc định được trình duyệt định dạng chữ in đậm và căn giữa.' },
+          { key: 'c', text: 'Có thể lồng một danh sách <ul> hoặc <ol> vào bên trong một ô dữ liệu <td> của bảng để liệt kê nhiều môn học trong cùng một buổi.', ans: true, explain: 'Đúng: Ô dữ liệu <td> có thể chứa nhiều loại phần tử HTML lồng bên trong như đoạn văn, hình ảnh, liên kết, danh sách (<ul>, <ol>) hoặc bảng con.' },
+          { key: 'd', text: 'Hai thuộc tính gộp ô colspan và rowspan chỉ có thể áp dụng cho thẻ tiêu đề <th>, không thể áp dụng cho thẻ dữ liệu <td>.', ans: false, explain: 'Sai: Hai thuộc tính colspan (gộp cột) và rowspan (gộp hàng) đều sử dụng được cho cả thẻ tiêu đề <th> lẫn thẻ ô dữ liệu <td>.' }
+        ]
+      },
+      {
+        num: 5,
+        stem: 'Nhóm bạn M tổ chức thư mục dự án WEBSITE gồm: tệp index.html, thư mục con tintuc (chứa tệp hoatdong.html) và thư mục con images (chứa tệp banner.jpg). Khi trao đổi về siêu liên kết, các nhận định sau được đưa ra:',
+        code: '',
+        items: [
+          { key: 'a', text: 'Liên kết sử dụng địa chỉ đầy đủ kèm giao thức như https://... là đường dẫn tuyệt đối (dẫn tới tài nguyên trên một trang web khác).', ans: true, explain: 'Đúng: Đường dẫn tuyệt đối chứa đầy đủ giao thức (http:// hoặc https://), tên miền và đường dẫn tài nguyên, thường dùng để liên kết tới trang web bên ngoài.' },
+          { key: 'b', text: 'Từ tệp index.html, câu lệnh <a href="tintuc/hoatdong.html">Tin tức</a> tạo siêu liên kết tới tệp hoatdong.html nằm trong thư mục con tintuc.', ans: true, explain: 'Đúng: Thư mục tintuc nằm cùng cấp với tệp index.html nên đường dẫn tương đối tới tệp hoatdong.html là tintuc/hoatdong.html.' },
+          { key: 'c', text: 'Từ tệp hoatdong.html (nằm trong thư mục con tintuc), để liên kết quay về tệp index.html ở thư mục cha WEBSITE, ta viết <a href="index.html">Trang chủ</a>.', ans: false, explain: 'Sai: Do hoatdong.html nằm trong thư mục con tintuc, muốn đi ngược lên một cấp về thư mục cha WEBSITE phải dùng "../", tức là <a href="../index.html">Trang chủ</a>.' },
+          { key: 'd', text: 'Tại trang index.html, để tạo liên kết di chuyển nhanh tới phần chân trang có <footer id="lienhe">, ta sử dụng cú pháp <a href="#lienhe">Liên hệ</a>.', ans: true, explain: 'Đúng: Liên kết tới một vị trí trong cùng trang web được xác định bằng dấu # đặt trước giá trị id của phần tử đích (href="#lienhe").' }
+        ]
+      },
+      {
+        num: 6,
+        stem: 'Một học sinh thiết kế thanh điều hướng ở đầu trang web giới thiệu bản thân bằng đoạn mã HTML sau:',
+        code: `<p>
+    <a href="index.html">Trang chủ</a> |
+    <a href="#hoatdong">Hoạt động nổi bật</a> |
+    <a href="https://moet.gov.vn">Bộ GD&amp;ĐT</a> |
+    <a href="lienhe.html"><img src="icon_mail.png" alt="Liên hệ"></a>
+</p>`,
+        items: [
+          { key: 'a', text: 'Việc đặt thẻ <img> bên trong cặp thẻ <a>...</a> ở liên kết cuối cùng là không hợp lệ trong HTML nên hình ảnh icon_mail.png không thể đóng vai trò là siêu liên kết.', ans: false, explain: 'Sai: Trong HTML, việc lồng thẻ <img> vào bên trong cặp thẻ <a>...</a> là hoàn toàn hợp lệ và là cú pháp chuẩn để dùng hình ảnh làm siêu liên kết.' },
+          { key: 'b', text: 'Cặp thẻ <a>...</a> được dùng để tạo siêu liên kết, trong đó thuộc tính href xác định địa chỉ trang web hoặc đường dẫn tới tài liệu cần liên kết.', ans: true, explain: 'Đúng: Thẻ <a> dùng để tạo siêu liên kết và thuộc tính href chỉ định đường dẫn hoặc URL đích mà liên kết trỏ tới.' },
+          { key: 'c', text: 'Liên kết “Bộ GD&ĐT” sử dụng đường dẫn tuyệt đối để trỏ tới một trang web bên ngoài website hiện tại.', ans: true, explain: 'Đúng: Địa chỉ https://moet.gov.vn ghi đầy đủ giao thức và tên miền nên là đường dẫn tuyệt đối trỏ tới một website bên ngoài.' },
+          { key: 'd', text: 'Khi người dùng nhấp vào liên kết “Hoạt động nổi bật”, trình duyệt sẽ di chuyển tới vị trí của phần tử có thuộc tính id="hoatdong" trong cùng trang web hiện tại.', ans: true, explain: 'Đúng: Liên kết có thuộc tính href="#hoatdong" sẽ cuộn trình duyệt tới phần tử có mã định danh id="hoatdong" trên chính trang web đang mở.' }
+        ]
+      }
+    ];
+
+    const ESSAY_QUESTIONS = [
+      {
+        num: 1,
+        title: 'Tìm lỗi và sửa đoạn mã chèn ảnh, âm thanh, iframe (Bài 1)',
+        buggyCode: `<img alt="Sơ đồ phòng học" width="500" height="300">
+<audio src="audio/thongbao.mp3"></audio>
+<iframe source="https://example.edu.vn/lich-hoc" width="700" height="450" />`,
+        prompt: 'Sửa đoạn mã trên để: (a) Hiển thị ảnh sodo.png trong thư mục images; (b) Hiện bộ điều khiển cho audio/thongbao.mp3; (c) Nhúng đúng iframe tới https://example.edu.vn/lich-hoc.',
+        placeholder: 'Nhập đoạn mã HTML bạn đã sửa vào đây để tự kiểm tra...',
+        checks: [
+          { label: 'Có src="images/sodo.png" trong <img>', test: s => /src\s*=\s*["']images\/sodo\.png["']/i.test(s) },
+          { label: 'Có thuộc tính controls trong <audio>', test: s => /<audio[^>]*\bcontrols\b/i.test(s) },
+          { label: 'Đổi source thành src và có thẻ đóng </iframe>', test: s => /<iframe[^>]*\bsrc\s*=\s*["']https:\/\/example\.edu\.vn\/lich-hoc["'][^>]*>[\s\S]*<\/iframe>/i.test(s) }
+        ],
+        errors: [
+          'a. Thẻ <img>: Thiếu thuộc tính src để chỉ định đường dẫn tệp ảnh (src="images/sodo.png").',
+          'b. Thẻ <audio>: Thiếu thuộc tính controls nên không hiển thị bộ điều khiển phát âm thanh.',
+          'c. Thẻ <iframe>: Dùng sai tên thuộc tính nguồn (viết source thay vì src) và đóng thẻ sai quy cách (<iframe> là thẻ đôi, bắt buộc có </iframe>, không dùng tự đóng />).'
+        ],
+        solutionCode: `<img src="images/sodo.png" alt="Sơ đồ phòng học" width="500" height="300">
+<audio src="audio/thongbao.mp3" controls></audio>
+<iframe src="https://example.edu.vn/lich-hoc" width="700" height="450"></iframe>`
+      },
+      {
+        num: 2,
+        title: 'Tìm lỗi và sửa đoạn mã chèn ảnh, video, iframe (Bài 2)',
+        buggyCode: `<img href="media/logo.jpg" alt="Biểu trưng trường" width="200">
+<video src="media/gioithieu.mp4" width="640" height="360"></video>
+<iframe src="https://example.edu.vn" width="800" height="500">`,
+        prompt: 'Sửa đoạn mã trên để: (a) Hiển thị đúng ảnh media/logo.jpg; (b) Video có bộ điều khiển; (c) Khung nội tuyến đúng cú pháp.',
+        placeholder: 'Nhập đoạn mã HTML bạn đã sửa vào đây...',
+        checks: [
+          { label: 'Đổi href thành src="media/logo.jpg" trong <img>', test: s => /<img[^>]*\bsrc\s*=\s*["']media\/logo\.jpg["']/i.test(s) },
+          { label: 'Thêm controls vào <video>', test: s => /<video[^>]*\bcontrols\b/i.test(s) },
+          { label: 'Thêm thẻ đóng </iframe>', test: s => /<\/iframe>/i.test(s) }
+        ],
+        errors: [
+          'a. Thẻ <img>: Dùng sai tên thuộc tính đường dẫn ảnh (viết href thay vì src).',
+          'b. Thẻ <video>: Thiếu thuộc tính controls để hiển thị bộ điều khiển phát video.',
+          'c. Thẻ <iframe>: Thiếu thẻ đóng </iframe> (<iframe> là thẻ đôi).'
+        ],
+        solutionCode: `<img src="media/logo.jpg" alt="Biểu trưng trường" width="200">
+<video src="media/gioithieu.mp4" width="640" height="360" controls></video>
+<iframe src="https://example.edu.vn" width="800" height="500"></iframe>`
+      },
+      {
+        num: 3,
+        title: 'Tìm lỗi và sửa đường dẫn & tên thuộc tính (Bài 3)',
+        buggyCode: `<img src="anhbia.png" text="Ảnh bìa ngày hội" width="600" height="250">
+<audio href="amthanh/nhacnen.mp3" controls></audio>
+<iframe link="https://example.edu.vn" width="750" height="400"></iframe>`,
+        prompt: 'Tệp index.html nằm cùng cấp với 2 thư mục con hinhanh và amthanh. Hãy sửa lỗi cho ảnh hinhanh/anhbia.png, âm thanh và iframe.',
+        placeholder: 'Nhập đoạn mã HTML bạn đã sửa vào đây...',
+        checks: [
+          { label: 'Sửa src="hinhanh/anhbia.png" và đổi text thành alt', test: s => /src\s*=\s*["']hinhanh\/anhbia\.png["']/i.test(s) && /\balt\s*=\s*["']Ảnh bìa ngày hội["']/i.test(s) },
+          { label: 'Đổi href thành src trong <audio>', test: s => /<audio[^>]*\bsrc\s*=\s*["']amthanh\/nhacnen\.mp3["']/i.test(s) },
+          { label: 'Đổi link thành src trong <iframe>', test: s => /<iframe[^>]*\bsrc\s*=\s*["']https:\/\/example\.edu\.vn["']/i.test(s) }
+        ],
+        errors: [
+          'a. Thẻ <img>: Thiếu thư mục con hinhanh/ trong src (phải là "hinhanh/anhbia.png") và sai tên thuộc tính văn bản thay thế (viết text thay vì alt).',
+          'b. Thẻ <audio>: Dùng sai tên thuộc tính tệp âm thanh (viết href thay vì src).',
+          'c. Thẻ <iframe>: Dùng sai tên thuộc tính địa chỉ nhúng (viết link thay vì src).'
+        ],
+        solutionCode: `<img src="hinhanh/anhbia.png" alt="Ảnh bìa ngày hội" width="600" height="250">
+<audio src="amthanh/nhacnen.mp3" controls></audio>
+<iframe src="https://example.edu.vn" width="750" height="400"></iframe>`
+      },
+      {
+        num: 4,
+        title: 'Xử lý danh sách <ol type="disc"> (Bài 4)',
+        buggyCode: `<ol type="disc">
+    <li>Bàn phím</li>
+    <li>Chuột máy tính</li>
+    <li>Màn hình</li>
+</ol>`,
+        prompt: 'a) Nếu giữ nguyên, trình duyệt hiển thị danh sách có thứ tự hay không thứ tự? Tại sao? b) Sửa thẻ mở như thế nào để đánh chữ cái in hoa (A, B, C)?',
+        placeholder: 'Ghi câu trả lời của bạn (ví dụ: có thứ tự 1,2,3 và <ol type="A">)...',
+        checks: [
+          { label: 'Nhận ra hiển thị có thứ tự (1, 2, 3)', test: s => /có thứ tự|1,\s*2,\s*3/i.test(s) },
+          { label: 'Sửa thẻ mở thành <ol type="A">', test: s => /<ol\s+type\s*=\s*["']A["']\s*>/i.test(s) }
+        ],
+        errors: [
+          'a. Trình duyệt hiển thị danh sách CÓ THỨ TỰ (đánh số mặc định 1, 2, 3). Giải thích: <ol> tạo danh sách có thứ tự; giá trị "disc" chỉ dùng cho <ul>, không hợp lệ với <ol> nên trình duyệt bỏ qua và dùng kiểu mặc định 1, 2, 3.',
+          'b. Sửa thẻ mở <ol type="disc"> thành: <ol type="A">'
+        ],
+        solutionCode: `<ol type="A">`
+      },
+      {
+        num: 5,
+        title: 'Tính kích thước ảnh giữ nguyên tỷ lệ (Bài 5)',
+        buggyCode: `<!-- Ảnh gốc có kích thước 600 x 300 pixel -->
+<img src="anhhdNBK.png" alt="Hoạt động NBK" width="700">`,
+        prompt: 'a) Xác định tỷ lệ ảnh gốc. b) Tính chiều cao của ảnh khi chèn vào web. c) Xác định kích thước ảnh khi chèn vào web.',
+        placeholder: 'Nhập đáp án của bạn (ví dụ: tỷ lệ 2:1, chiều cao 350, kích thước 700 x 350)...',
+        checks: [
+          { label: 'Tỷ lệ ảnh gốc 2:1 (hoặc 2/1)', test: s => /2\s*[:\/]\s*1/.test(s) },
+          { label: 'Chiều cao mới = 350 px', test: s => /\b350\b/.test(s) },
+          { label: 'Kích thước 700 x 350', test: s => /700\s*[x×]\s*350/i.test(s) }
+        ],
+        errors: [
+          'a. Tỷ lệ của ảnh gốc (rộng : cao) là 600 : 300 = 2 : 1 (chiều rộng gấp 2 lần chiều cao).',
+          'b. Do chỉ khai báo width="700" (không khai báo height), trình duyệt tự động tính chiều cao giữ nguyên tỷ lệ 2 : 1 → Chiều cao = 700 : 2 = 350 pixel.',
+          'c. Kích thước của ảnh khi chèn vào trang web là: 700 x 350 pixel.'
+        ],
+        solutionCode: `Tỷ lệ gốc: 2 : 1 | Chiều cao: 350 px | Kích thước: 700 x 350 pixel`
+      },
+      {
+        num: 6,
+        title: 'Đọc cấu trúc & thuộc tính bảng HTML (Bài 6)',
+        buggyCode: `<table border="1" width="60%" height="150">
+    <tr>
+        <th>Tên câu lạc bộ</th>
+        <th>Số lượng</th>
+    </tr>
+    <tr>
+        <td>Tin học</td>
+        <td>25</td>
+    </tr>
+    <tr>
+        <td>Tiếng Anh</td>
+        <td>30</td>
+    </tr>
+</table>`,
+        prompt: 'a) Bảng có mấy hàng, mấy cột? Khác biệt hiển thị giữa <th> và <td>? b) Ý nghĩa của border="1" và width="60%".',
+        placeholder: 'Nhập câu trả lời của bạn...',
+        checks: [
+          { label: 'Nêu đúng 3 hàng và 2 cột', test: s => /3\s*hàng/i.test(s) && /2\s*cột/i.test(s) },
+          { label: '<th> in đậm căn giữa; <td> chữ thường căn trái', test: s => /đậm/i.test(s) && /giữa/i.test(s) },
+          { label: 'border="1" là viền 1px; width="60%" chiếm 60% khung chứa', test: s => /viền/i.test(s) && /60%/.test(s) }
+        ],
+        errors: [
+          'a. Bảng gồm 3 hàng (3 cặp <tr>) và 2 cột (mỗi hàng 2 ô). Nội dung trong <th> (ô tiêu đề) mặc định in đậm và căn giữa ô; nội dung trong <td> (ô dữ liệu thường) hiển thị chữ thường và căn trái ô.',
+          'b. border="1" quy định hiển thị đường viền bảng và các ô độ dày 1 pixel; width="60%" quy định chiều rộng bảng chiếm 60% chiều rộng phần tử/khung chứa (thường là cửa sổ trình duyệt).'
+        ],
+        solutionCode: `3 hàng × 2 cột | <th>: in đậm, căn giữa | <td>: chữ thường, căn trái | border="1": viền 1px | width="60%": rộng 60% khung chứa`
+      }
+    ];
+
+    const CHEAT_ITEMS = [
+      { tag: '<!DOCTYPE html>', cat: 'Cấu trúc & Văn bản', desc: 'Khai báo chuẩn HTML5 ở dòng đầu tiên của tệp.', ex: '<!DOCTYPE html>' },
+      { tag: '<head> & <title>', cat: 'Cấu trúc & Văn bản', desc: '<head> chứa thông tin mô tả; <title> hiện chữ trên tab trình duyệt (không hiện trong nội dung trang).', ex: '<title>CLB Tin học</title>' },
+      { tag: '<body>', cat: 'Cấu trúc & Văn bản', desc: 'Chứa toàn bộ nội dung hiển thị trực tiếp trên vùng làm việc của trình duyệt.', ex: '<body>...</body>' },
+      { tag: '<h1> ... <h6>', cat: 'Cấu trúc & Văn bản', desc: '6 cấp tiêu đề, cỡ chữ giảm dần từ <h1> (lớn nhất) đến <h6> (nhỏ nhất). Không dùng thay <p>.', ex: '<h1>Tiêu đề chính</h1>' },
+      { tag: '<p>, <br>, <hr>', cat: 'Cấu trúc & Văn bản', desc: '<p> tạo đoạn văn (gộp khoảng trắng thừa); <br> (thẻ đơn) xuống dòng; <hr> (thẻ đơn) kẻ ngang.', ex: '<p>Dòng 1<br>Dòng 2</p><hr>' },
+      { tag: '<sub> & <sup>', cat: 'Cấu trúc & Văn bản', desc: '<sub> tạo chỉ số dưới (H₂O); <sup> tạo chỉ số trên (x²).', ex: 'H<sub>2</sub>O, x<sup>2</sup>' },
+      { tag: 'style="color: ...;"', cat: 'Cấu trúc & Văn bản', desc: 'Định dạng màu chữ bằng thuộc tính style (dùng color, không dùng text-color hay font-color).', ex: '<p style="color: red;">Đỏ</p>' },
+      { tag: '<ol> & <li>', cat: 'Danh sách & Bảng', desc: 'Danh sách có thứ tự (1, 2, 3...). Thuộc tính type hợp lệ: 1, A, a, I, i (không dùng disc).', ex: '<ol type="A"><li>Mục 1</li></ol>' },
+      { tag: '<ul> & <li>', cat: 'Danh sách & Bảng', desc: 'Danh sách không thứ tự (dấu đầu dòng). Hỗ trợ kiểu disc, circle, square.', ex: '<ul><li>Mục</li></ul>' },
+      { tag: '<table>, <tr>, <th>, <td>', cat: 'Danh sách & Bảng', desc: '<tr>: hàng; <th>: ô tiêu đề (in đậm, căn giữa); <td>: ô dữ liệu (chữ thường, căn trái).', ex: '<table border="1"><tr><th>Tên</th></tr></table>' },
+      { tag: 'colspan & rowspan', cat: 'Danh sách & Bảng', desc: 'colspan gộp cột (ngang), rowspan gộp hàng (dọc). Dùng được cho cả <th> và <td>.', ex: '<th rowspan="2">Họ tên</th>' },
+      { tag: '<a href="...">', cat: 'Liên kết & Media', desc: 'Tạo siêu liên kết. Tuyệt đối: https://...; nội trang: #id; lên thư mục cha: ../index.html.', ex: '<a href="#lienhe">Liên hệ</a>' },
+      { tag: '<img src="..." alt="...">', cat: 'Liên kết & Media', desc: 'Thẻ đơn chèn ảnh. alt là chữ thay thế khi ảnh lỗi. Chỉ ghi width sẽ tự giữ tỷ lệ gốc.', ex: '<img src="images/a.png" alt="Ảnh" width="200">' },
+      { tag: '<audio> & <video>', cat: 'Liên kết & Media', desc: 'Thẻ đôi chèn âm thanh/video. Phải có thuộc tính src và controls để hiện nút điều khiển.', ex: '<audio src="a.mp3" controls></audio>' },
+      { tag: '<iframe>', cat: 'Liên kết & Media', desc: 'Thẻ đôi nhúng trang web khác vào trang hiện tại. Dùng src và bắt buộc có </iframe>.', ex: '<iframe src="https://..." width="700"></iframe>' },
+      { tag: '<input type="password">', cat: 'Biểu mẫu', desc: 'Ô nhập mật khẩu che ký tự bằng dấu chấm tròn hoặc hoa thị.', ex: '<input type="password">' },
+      { tag: '<input type="radio">', cat: 'Biểu mẫu', desc: 'Chỉ chọn 1 phương án trong nhóm. Bắt buộc cùng thuộc tính name, khác value.', ex: '<input type="radio" name="gt" value="nam">' },
+      { tag: '<input type="checkbox">', cat: 'Biểu mẫu', desc: 'Ô kiểm cho phép chọn đồng thời nhiều phương án (như sở thích).', ex: '<input type="checkbox" name="st" value="nhac">' },
+      { tag: '<label for="...">', cat: 'Biểu mẫu', desc: 'Liên kết nhãn với ô nhập liệu bằng cách đặt for trùng khớp với id của <input>.', ex: '<label for="hoten">Họ tên:</label><input id="hoten">' }
+    ];
+
+    // ==================== APP STATE ====================
+    const STORAGE_KEY = 'tin12_html_study_state_v1';
+    const state = {
+      activeTab: 'learn',
+      completedModules: new Set(),
+      testMode: 'practice', // 'practice' | 'exam'
+      sectionFilter: 'all', // 'all' | 'p1' | 'p2' | 'p3'
+      onlyWrong: false,
+      submitted: false,
+      mcqAnswers: {}, // { 8: 'C', ... }
+      tfAnswers: {},  // { '1_a': true, ... }
+      essayInputs: {}, // { 1: '...' }
+      essayRevealed: new Set(),
+      cheatQuery: '',
+      cheatCat: 'all'
+    };
+
+    function loadSavedState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.completedModules)) {
+          state.completedModules = new Set(parsed.completedModules);
+        }
+        if (parsed.mcqAnswers && typeof parsed.mcqAnswers === 'object') {
+          state.mcqAnswers = parsed.mcqAnswers;
+        }
+        if (parsed.tfAnswers && typeof parsed.tfAnswers === 'object') {
+          state.tfAnswers = parsed.tfAnswers;
+        }
+        if (parsed.essayInputs && typeof parsed.essayInputs === 'object') {
+          state.essayInputs = parsed.essayInputs;
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          completedModules: Array.from(state.completedModules),
+          mcqAnswers: state.mcqAnswers,
+          tfAnswers: state.tfAnswers,
+          essayInputs: state.essayInputs
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      ['learn', 'test', 'cheat'].forEach(t => {
+        const view = document.getElementById('view-' + t);
+        const btn = document.getElementById('nav-' + t);
+        if (t === tab) {
+          view.classList.remove('hidden');
+          btn.classList.remove('tab-btn-idle');
+          btn.classList.add('tab-btn-active');
+        } else {
+          view.classList.add('hidden');
+          btn.classList.remove('tab-btn-active');
+          btn.classList.add('tab-btn-idle');
+        }
+      });
+      if (tab === 'test') renderTest();
+      if (tab === 'cheat') renderCheatSheet();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==================== LEARN PROGRESS & RATIO CALC ====================
+    function updateLearnProgress() {
+      const total = 7;
+      const done = state.completedModules.size;
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('learn-progress-text').textContent = `${done} / ${total} chủ đề`;
+      document.getElementById('learn-progress-bar').style.width = `${pct}%`;
+      document.querySelectorAll('.mod-check').forEach(cb => {
+        cb.checked = state.completedModules.has(cb.dataset.mod);
+      });
+    }
+
+    function updateRatioCalc() {
+      const ow = parseFloat(document.getElementById('calc-orig-w').value);
+      const oh = parseFloat(document.getElementById('calc-orig-h').value);
+      const nw = parseFloat(document.getElementById('calc-new-w').value);
+      const resEl = document.getElementById('calc-result');
+      if (!ow || !oh || !nw || ow <= 0 || oh <= 0 || nw <= 0) {
+        resEl.textContent = 'Nhập số dương hợp lệ';
+        return;
+      }
+      const nh = Math.round((nw * oh / ow) * 100) / 100;
+      const gcd = (a, b) => (b < 0.01 ? a : gcd(b, a % b));
+      let ratioStr = `${(ow / oh).toFixed(2)} : 1`;
+      if (Number.isInteger(ow) && Number.isInteger(oh)) {
+        const g = gcd(ow, oh);
+        ratioStr = `${ow / g} : ${oh / g}`;
+      }
+      resEl.textContent = `${nw} × ${nh} px (tỷ lệ ${ratioStr})`;
+    }
+
+    // ==================== TEST SCORING & RENDERING ====================
+    function computeStats() {
+      let mcqAnswered = 0, mcqCorrect = 0;
+      MCQ_QUESTIONS.forEach(q => {
+        if (state.mcqAnswers[q.num]) {
+          mcqAnswered++;
+          if (state.mcqAnswers[q.num] === q.answer) mcqCorrect++;
+        }
+      });
+
+      let tfSubAnswered = 0, tfSubCorrect = 0;
+      let tfScore = 0;
+      const tfPointTable = [0, 0.1, 0.25, 0.5, 1.0];
+      TF_QUESTIONS.forEach(q => {
+        let qCorrect = 0;
+        q.items.forEach(it => {
+          const val = state.tfAnswers[`${q.num}_${it.key}`];
+          if (typeof val === 'boolean') {
+            tfSubAnswered++;
+            if (val === it.ans) {
+              tfSubCorrect++;
+              qCorrect++;
+            }
+          }
+        });
+        tfScore += tfPointTable[qCorrect];
+      });
+
+      return {
+        totalItems: MCQ_QUESTIONS.length + TF_QUESTIONS.length * 4,
+        answeredItems: mcqAnswered + tfSubAnswered,
+        mcqCorrect,
+        mcqTotal: MCQ_QUESTIONS.length,
+        tfSubCorrect,
+        tfSubTotal: TF_QUESTIONS.length * 4,
+        tfScore: Math.round(tfScore * 100) / 100,
+        mcqScore: Math.round((mcqCorrect * 0.25) * 100) / 100
+      };
+    }
+
+    function renderScoreBanner() {
+      const stats = computeStats();
+      document.getElementById('test-answered-pill').textContent = `Đã chọn: ${stats.answeredItems} / ${stats.totalItems} ý`;
+
+      const banner = document.getElementById('score-banner');
+      if (!state.submitted) {
+        banner.classList.add('hidden');
+        return;
+      }
+
+      const maxObjScore = (stats.mcqTotal * 0.25) + TF_QUESTIONS.length;
+      const totalObjScore = Math.round((stats.mcqScore + stats.tfScore) * 100) / 100;
+      const pct = Math.round((totalObjScore / maxObjScore) * 100);
+      const isGood = pct >= 80;
+
+      banner.className = `rounded-xl p-4 border ${isGood ? 'bg-emerald-50 border-emerald-200 text-emerald-950' : 'bg-amber-50 border-amber-200 text-amber-950'}`;
+      banner.innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider ${isGood ? 'text-emerald-700' : 'text-amber-700'}">Kết quả chấm điểm trắc nghiệm (Phần I &amp; II)</p>
+            <p class="text-xl font-extrabold mt-0.5">${totalObjScore} / ${maxObjScore} điểm <span class="text-sm font-semibold">(${pct}%)</span></p>
+            <p class="text-xs mt-1">Phần I đúng <strong>${stats.mcqCorrect}/${stats.mcqTotal}</strong> câu (${stats.mcqScore} đ) • Phần II đúng <strong>${stats.tfSubCorrect}/${stats.tfSubTotal}</strong> ý (${stats.tfScore}/6 đ theo thang THPTQG).</p>
+          </div>
+          <div class="text-xs bg-white/80 rounded-lg p-2.5 border border-black/5">
+            Bật nút <strong>"Chỉ hiện câu làm sai"</strong> ở trên để rà soát ngay các câu chưa đúng!
+          </div>
+        </div>
+      `;
+      banner.classList.remove('hidden');
+    }
+
+    function renderTest() {
+      renderScoreBanner();
+      const container = document.getElementById('test-container');
+      let html = '';
+
+      // SECTION 1: MCQ
+      if (state.sectionFilter === 'all' || state.sectionFilter === 'p1') {
+        const filteredMcq = MCQ_QUESTIONS.filter(q => {
+          if (!state.onlyWrong) return true;
+          const chosen = state.mcqAnswers[q.num];
+          if (state.submitted) return chosen !== q.answer;
+          return chosen && chosen !== q.answer;
+        });
+
+        html += `<div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">Phần I. Trắc nghiệm nhiều lựa chọn (Câu 8 – Câu 24)</h3>
+            <span class="text-xs text-slate-500 font-medium">${filteredMcq.length} câu đang hiển thị</span>
+          </div>`;
+
+        if (filteredMcq.length === 0) {
+          html += `<div class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl p-4 text-sm">Không có câu sai nào ở Phần I!</div>`;
+        } else {
+          filteredMcq.forEach(q => {
+            const chosen = state.mcqAnswers[q.num];
+            const showFeedback = state.submitted || (state.testMode === 'practice' && Boolean(chosen));
+            const isCorrect = chosen === q.answer;
+
+            html += `<div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3">
+              <div class="flex items-start justify-between gap-3">
+                <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed">
+                  <span class="inline-block px-2 py-0.5 mr-1.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-bold">Câu ${q.num}</span>
+                  ${escapeHtml(q.q)}
+                </p>
+                ${showFeedback ? `<span class="shrink-0 text-xs font-bold px-2.5 py-1 rounded-full ${isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${isCorrect ? 'Đúng' : (chosen ? 'Sai' : 'Chưa làm')}</span>` : ''}
+              </div>
+              <div class="grid sm:grid-cols-2 gap-2.5">`;
+
+            ['A', 'B', 'C', 'D'].forEach(optKey => {
+              const isSelected = chosen === optKey;
+              let btnStyle = 'bg-slate-50 border-slate-200 text-slate-800 hover:border-indigo-400 hover:bg-indigo-50/40';
+              if (showFeedback) {
+                if (optKey === q.answer) {
+                  btnStyle = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-1 ring-emerald-500';
+                } else if (isSelected && optKey !== q.answer) {
+                  btnStyle = 'bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500';
+                } else {
+                  btnStyle = 'bg-white border-slate-200 text-slate-500';
+                }
+              } else if (isSelected) {
+                btnStyle = 'bg-indigo-50 border-indigo-600 text-indigo-950 ring-1 ring-indigo-600';
+              }
+
+              html += `<button type="button" class="mcq-opt text-left p-3 rounded-xl border text-xs sm:text-sm transition flex items-start gap-2.5 ${btnStyle}" data-q="${q.num}" data-opt="${optKey}">
+                <span class="shrink-0 w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs ${isSelected ? 'bg-indigo-600 text-white' : 'bg-white border border-slate-300 text-slate-700'}">${optKey}</span>
+                <span class="font-mono sm:font-sans leading-snug pt-0.5 break-words">${escapeHtml(q.options[optKey])}</span>
+              </button>`;
+            });
+
+            html += `</div>`;
+            if (showFeedback) {
+              html += `<div class="text-xs sm:text-sm rounded-xl p-3.5 ${isCorrect ? 'bg-emerald-50/70 border border-emerald-200 text-emerald-950' : 'bg-amber-50/80 border border-amber-200 text-amber-950'}">
+                <strong>Đáp án ${q.answer}:</strong> ${escapeHtml(q.explain)}
+              </div>`;
+            }
+            html += `</div>`;
+          });
+        }
+        html += `</div>`;
+      }
+
+      // SECTION 2: TRUE/FALSE
+      if (state.sectionFilter === 'all' || state.sectionFilter === 'p2') {
+        const filteredTf = TF_QUESTIONS.filter(q => {
+          if (!state.onlyWrong) return true;
+          return q.items.some(it => {
+            const val = state.tfAnswers[`${q.num}_${it.key}`];
+            if (state.submitted) return val !== it.ans;
+            return typeof val === 'boolean' && val !== it.ans;
+          });
+        });
+
+        html += `<div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">Phần II. Trắc nghiệm Đúng – Sai (6 câu × 4 ý)</h3>
+            <span class="text-xs text-slate-500 font-medium">${filteredTf.length} câu đang hiển thị</span>
+          </div>`;
+
+        if (filteredTf.length === 0) {
+          html += `<div class="bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl p-4 text-sm">Không có ý sai nào ở Phần II!</div>`;
+        } else {
+          filteredTf.forEach(q => {
+            html += `<div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
+              <p class="text-sm sm:text-base font-semibold text-slate-900">
+                <span class="inline-block px-2 py-0.5 mr-1.5 rounded-md bg-blue-100 text-blue-800 text-xs font-bold">Câu ${q.num} (Đúng/Sai)</span>
+                ${escapeHtml(q.stem)}
+              </p>
+              ${q.code ? `<pre class="code-block">${escapeHtml(q.code)}</pre>` : ''}
+              <div class="space-y-2.5">`;
+
+            q.items.forEach(it => {
+              const key = `${q.num}_${it.key}`;
+              const val = state.tfAnswers[key];
+              const hasAnswered = typeof val === 'boolean';
+              const showFeedback = state.submitted || (state.testMode === 'practice' && hasAnswered);
+              const isCorrect = val === it.ans;
+
+              const btnT = val === true
+                ? (showFeedback ? (it.ans === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600') : 'bg-indigo-600 text-white border-indigo-600')
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+              const btnF = val === false
+                ? (showFeedback ? (it.ans === false ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-rose-600 text-white border-rose-600') : 'bg-indigo-600 text-white border-indigo-600')
+                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+
+              html += `<div class="p-3 rounded-xl border ${showFeedback ? (isCorrect ? 'bg-emerald-50/40 border-emerald-200' : 'bg-rose-50/40 border-rose-200') : 'bg-slate-50/70 border-slate-200'} space-y-2">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                  <p class="text-xs sm:text-sm text-slate-800 leading-relaxed"><strong>${it.key})</strong> ${escapeHtml(it.text)}</p>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" class="tf-btn px-3 py-1.5 rounded-lg border text-xs font-bold transition ${btnT}" data-tf="${key}" data-val="true">Đúng</button>
+                    <button type="button" class="tf-btn px-3 py-1.5 rounded-lg border text-xs font-bold transition ${btnF}" data-tf="${key}" data-val="false">Sai</button>
+                  </div>
+                </div>
+                ${showFeedback ? `<p class="text-xs ${isCorrect ? 'text-emerald-800' : 'text-rose-800'} leading-relaxed border-t border-black/5 pt-2">${escapeHtml(it.explain)}</p>` : ''}
+              </div>`;
+            });
+
+            html += `</div></div>`;
+          });
+        }
+        html += `</div>`;
+      }
+
+      // SECTION 3: ESSAY / CODE FIXING
+      if (state.sectionFilter === 'all' || state.sectionFilter === 'p3') {
+        html += `<div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-slate-900">Phần III. Tự luận — Sửa lỗi mã &amp; Tính toán (6 bài)</h3>
+            <span class="text-xs text-slate-500 font-medium">Nhập bài làm rồi bấm kiểm tra cú pháp tự động</span>
+          </div>`;
+
+        ESSAY_QUESTIONS.forEach(eq => {
+          const userVal = state.essayInputs[eq.num] || '';
+          const revealed = state.essayRevealed.has(eq.num) || state.submitted;
+
+          html += `<div class="bg-white border border-slate-200 rounded-2xl p-4 sm:p-5 shadow-xs space-y-3.5">
+            <div>
+              <span class="inline-block px-2 py-0.5 mr-1.5 rounded-md bg-purple-100 text-purple-800 text-xs font-bold">Tự luận ${eq.num}</span>
+              <span class="text-sm sm:text-base font-bold text-slate-900">${escapeHtml(eq.title)}</span>
+            </div>
+            <pre class="code-block">${escapeHtml(eq.buggyCode)}</pre>
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${escapeHtml(eq.prompt)}</p>
+            <textarea rows="4" class="essay-input w-full p-3 rounded-xl border border-slate-300 font-mono text-xs sm:text-sm bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" data-eq="${eq.num}" placeholder="${escapeHtml(eq.placeholder)}">${escapeHtml(userVal)}</textarea>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" class="essay-check-btn px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition" data-eq="${eq.num}">
+                ${revealed ? 'Cập nhật kiểm tra' : 'Kiểm tra & Xem đáp án chi tiết'}
+              </button>
+              <button type="button" class="essay-copy-buggy px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition" data-eq="${eq.num}">
+                Dán mã đề bài vào ô để sửa nhanh
+              </button>
+            </div>`;
+
+          if (revealed) {
+            const checkRows = eq.checks.map(c => {
+              const pass = c.test(userVal);
+              return `<li class="flex items-center gap-2 text-xs ${pass ? 'text-emerald-800' : 'text-amber-800'}">
+                <span class="font-bold">${pass ? '✓' : '○'}</span>
+                <span>${escapeHtml(c.label)}</span>
+              </li>`;
+            }).join('');
+
+            const errRows = eq.errors.map(e => `<li class="text-xs text-slate-800 leading-relaxed">${escapeHtml(e)}</li>`).join('');
+
+            html += `<div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+              ${userVal.trim() ? `<div>
+                <p class="text-xs font-bold text-slate-700 uppercase mb-1">Tự động rà soát bài bạn nhập:</p>
+                <ul class="space-y-1">${checkRows}</ul>
+              </div>` : ''}
+              <div>
+                <p class="text-xs font-bold text-indigo-800 uppercase mb-1">Phân tích lỗi &amp; Giải thích chuẩn:</p>
+                <ul class="list-disc pl-4 space-y-1">${errRows}</ul>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-emerald-800 uppercase mb-1">Đáp án hoàn chỉnh:</p>
+                <pre class="code-block">${escapeHtml(eq.solutionCode)}</pre>
+              </div>
+            </div>`;
+          }
+
+          html += `</div>`;
+        });
+        html += `</div>`;
+      }
+
+      container.innerHTML = html;
+    }
+
+    // ==================== CHEAT SHEET RENDERING ====================
+    function renderCheatSheet() {
+      const q = state.cheatQuery.trim().toLowerCase();
+      const rows = CHEAT_ITEMS.filter(item => {
+        const matchCat = state.cheatCat === 'all' || item.cat === state.cheatCat;
+        const matchQ = !q || item.tag.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.ex.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const tbody = document.getElementById('cheat-tbody');
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-500">Không tìm thấy cú pháp phù hợp với "${escapeHtml(state.cheatQuery)}".</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = rows.map(r => `
+        <tr class="hover:bg-slate-50/80">
+          <td class="p-3 font-mono font-semibold text-indigo-700 whitespace-nowrap">${escapeHtml(r.tag)}</td>
+          <td class="p-3"><span class="inline-block px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[11px] font-semibold whitespace-nowrap">${escapeHtml(r.cat)}</span></td>
+          <td class="p-3 text-slate-700 leading-relaxed">${escapeHtml(r.desc)}</td>
+          <td class="p-3 font-mono text-xs text-slate-800 bg-slate-50/60">${escapeHtml(r.ex)}</td>
+        </tr>
+      `).join('');
+    }
+
+    // ==================== EVENT LISTENERS ====================
+    document.getElementById('nav-learn').addEventListener('click', () => switchTab('learn'));
+    document.getElementById('nav-test').addEventListener('click', () => switchTab('test'));
+    document.getElementById('nav-cheat').addEventListener('click', () => switchTab('cheat'));
+    document.getElementById('btn-jump-test-top').addEventListener('click', () => switchTab('test'));
+    document.getElementById('btn-jump-test-bottom').addEventListener('click', () => switchTab('test'));
+
+    document.querySelectorAll('.mod-check').forEach(cb => {
+      cb.addEventListener('change', (e) => {
+        const id = e.target.dataset.mod;
+        if (e.target.checked) state.completedModules.add(id);
+        else state.completedModules.delete(id);
+        updateLearnProgress();
+        saveState();
+      });
+    });
+
+    ['calc-orig-w', 'calc-orig-h', 'calc-new-w'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateRatioCalc);
+    });
+
+    // Test Mode toggle
+    document.getElementById('mode-practice').addEventListener('click', () => {
+      state.testMode = 'practice';
+      document.getElementById('mode-practice').className = 'px-3 py-1.5 rounded-lg transition bg-white text-indigo-700 shadow-sm';
+      document.getElementById('mode-exam').className = 'px-3 py-1.5 rounded-lg transition text-slate-600 hover:text-slate-900';
+      renderTest();
+    });
+    document.getElementById('mode-exam').addEventListener('click', () => {
+      state.testMode = 'exam';
+      document.getElementById('mode-exam').className = 'px-3 py-1.5 rounded-lg transition bg-white text-indigo-700 shadow-sm';
+      document.getElementById('mode-practice').className = 'px-3 py-1.5 rounded-lg transition text-slate-600 hover:text-slate-900';
+      renderTest();
+    });
+
+    // Submit Test
+    document.getElementById('btn-submit-test').addEventListener('click', () => {
+      state.submitted = true;
+      renderTest();
+      document.getElementById('score-banner').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Reset Modal
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('btn-reset-test').addEventListener('click', () => resetModal.classList.remove('hidden'));
+    document.getElementById('modal-cancel').addEventListener('click', () => resetModal.classList.add('hidden'));
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      state.mcqAnswers = {};
+      state.tfAnswers = {};
+      state.essayInputs = {};
+      state.essayRevealed.clear();
+      state.submitted = false;
+      state.onlyWrong = false;
+      document.getElementById('toggle-only-wrong').checked = false;
+      saveState();
+      resetModal.classList.add('hidden');
+      renderTest();
+    });
+
+    // Section Filter buttons
+    document.querySelectorAll('.sec-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.sectionFilter = btn.dataset.filter;
+        document.querySelectorAll('.sec-filter').forEach(b => {
+          const active = b.dataset.filter === state.sectionFilter;
+          b.className = active
+            ? 'sec-filter px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200'
+            : 'sec-filter px-3 py-1.5 rounded-lg bg-white text-slate-600 border border-slate-200 hover:bg-slate-50';
+        });
+        renderTest();
+      });
+    });
+
+    // Only wrong filter
+    document.getElementById('toggle-only-wrong').addEventListener('change', (e) => {
+      state.onlyWrong = e.target.checked;
+      renderTest();
+    });
+
+    // Delegated events inside test container
+    document.getElementById('test-container').addEventListener('click', (e) => {
+      const mcqBtn = e.target.closest('.mcq-opt');
+      if (mcqBtn) {
+        const qNum = Number(mcqBtn.dataset.q);
+        state.mcqAnswers[qNum] = mcqBtn.dataset.opt;
+        saveState();
+        renderTest();
+        return;
+      }
+
+      const tfBtn = e.target.closest('.tf-btn');
+      if (tfBtn) {
+        state.tfAnswers[tfBtn.dataset.tf] = tfBtn.dataset.val === 'true';
+        saveState();
+        renderTest();
+        return;
+      }
+
+      const checkBtn = e.target.closest('.essay-check-btn');
+      if (checkBtn) {
+        const eqNum = Number(checkBtn.dataset.eq);
+        state.essayRevealed.add(eqNum);
+        renderTest();
+        return;
+      }
+
+      const copyBtn = e.target.closest('.essay-copy-buggy');
+      if (copyBtn) {
+        const eqNum = Number(copyBtn.dataset.eq);
+        const eq = ESSAY_QUESTIONS.find(x => x.num === eqNum);
+        if (eq) {
+          state.essayInputs[eqNum] = eq.buggyCode;
+          saveState();
+          renderTest();
+        }
+      }
+    });
+
+    document.getElementById('test-container').addEventListener('input', (e) => {
+      const ta = e.target.closest('.essay-input');
+      if (ta) {
+        state.essayInputs[Number(ta.dataset.eq)] = ta.value;
+        saveState();
+      }
+    });
+
+    // Cheat sheet search & category filter
+    document.getElementById('cheat-search').addEventListener('input', (e) => {
+      state.cheatQuery = e.target.value;
+      renderCheatSheet();
+    });
+
+    document.querySelectorAll('.cheat-cat').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.cheatCat = btn.dataset.cat;
+        document.querySelectorAll('.cheat-cat').forEach(b => {
+          const active = b.dataset.cat === state.cheatCat;
+          b.className = active
+            ? 'cheat-cat px-3 py-1.5 rounded-lg bg-indigo-600 text-white'
+            : 'cheat-cat px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200';
+        });
+        renderCheatSheet();
+      });
+    });
+
+    // ==================== INIT ====================
+    loadSavedState();
+    updateLearnProgress();
+    updateRatioCalc();
+    renderCheatSheet();
+  </script>
+</body>
+</html>
